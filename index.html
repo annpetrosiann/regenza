@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Armenian:wght@400;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/style.css?v=8">
+  <link rel="stylesheet" href="assets/style.css?v=9">
   <script src="https://cdn.plot.ly/plotly-2.35.2.min.js" charset="utf-8"></script>
 </head>
 <body>
@@ -23,6 +23,7 @@
       <a href="#solution">Մեր լուծումը</a>
       <a href="#equipment">Սարքավորումներ</a>
       <a href="#eco">Էկո միավորներ</a>
+      <a href="#impact">Ազդեցություն</a>
     </nav>
   </div>
 </header>
@@ -409,6 +410,51 @@
   </div>
 </section>
 
+<!-- IMPACT -->
+<section id="impact" class="section alt">
+  <div class="wrap">
+    <p class="kicker">05</p>
+    <h2>Ի՞նչ կփոխվի 1 տարում ընդամենը 10 PlastIQ սարքի միջոցով</h2>
+    <p class="lead">Եթե մեկ տարվա ընթացքում մենք հավաքենք և վերամշակենք 100,000 պլաստիկ շիշ և կափարիչ, մեր քաղաքն ու բնությունը կստանան իրական, չափելի օգուտ.</p>
+
+    <div class="impact-grid">
+      <div class="ic c-co2"><div class="big"><span class="count" data-to="3000" data-pre="">0</span><small>կգ</small></div><b>(3 տոննա) ավելի քիչ CO₂</b><p>Այսքան թունավոր գազ և ծուխ չի արտանետվի Երևանի մթնոլորտ պլաստիկի այրման կամ նոր արտադրության հետևանքով։</p></div>
+      <div class="ic c-air"><div class="big"><span class="count" data-to="18" data-pre="-">-0</span><small>%</small></div><b>տեղային օդի աղտոտվածության նվազում</b><p>Աղբավայրերում կուտակվող և այրվող պլաստիկի կրճատման հաշվին նվազում են մանր փոշու (PM2.5) և դիօքսինների արտանետումները։</p></div>
+      <div class="ic c-raw"><div class="big"><span class="count" data-to="2000" data-pre="">0</span><small>կգ</small></div><b>(2 տոննա) մաքուր երկրորդային հումք</b><p>Բնությունը կազատվի հարյուրավոր տարիներ չքայքայվող պլաստիկ աղբից։</p></div>
+      <div class="ic c-tree"><div class="big"><span class="count" data-to="150" data-pre="">0</span><small></small></div><b>նոր տնկված ծառի էֆեկտ</b><p>Տարեկան կանխված ածխաթթու գազի ծավալը հավասար է 150 հասուն ծառի կլանած թունավոր գազերին։</p></div>
+      <div class="ic c-kwh"><div class="big"><span class="count" data-to="3600" data-pre="">0</span><small>կՎտ/ժ</small></div><b>խնայված էլեկտրաէներգիա</b><p>Վերամշակումը պահանջում է 2 անգամ ավելի քիչ էներգիա, քան նոր պլաստիկի արտադրությունը։</p></div>
+      <div class="ic c-key"><div class="big"><span class="count" data-to="20000" data-pre="">0</span><small></small></div><b>յուրօրինակ էկո-բրելոկ</b><p>Հավաքված կափարիչները չեն դառնա աղբ, այլ տեղում կվերածվեն օգտակար ու գեղեցիկ իրերի։</p></div>
+    </div>
+
+    <div class="card calc2">
+      <div class="calc2-head">
+        <h3>Յուրաքանչյուր 1 շիշը կարևոր է</h3>
+        <p>Ընդամենը 50 շիշ հանձնելով՝ դուք կանխում եք 1.5 կգ CO₂-ի արտանետումը մեր շնչած օդի մեջ։</p>
+      </div>
+      <div class="calc2-in">
+        <label for="nb">Շշերի քանակը՝ <b id="nb-out">50</b></label>
+        <input type="range" id="nb" min="0" max="1000" step="1">
+        <div class="seg small" id="nb-presets">
+          <button data-n="1">1 շիշ</button>
+          <button data-n="50" class="on">50 շիշ</button>
+          <button data-n="10000">1 սարք · 1 տարի</button>
+          <button data-n="100000">10 սարք · 1 տարի</button>
+        </div>
+      </div>
+      <div class="calc2-out">
+        <div class="kpi"><span>CO₂-ի կանխում</span><b id="o-co2">–</b></div>
+        <div class="kpi"><span>Երկրորդային հումք</span><b id="o-raw">–</b></div>
+        <div class="kpi"><span>Խնայված էլեկտրաէներգիա</span><b id="o-kwh">–</b></div>
+        <div class="kpi"><span>Էկո-բրելոկներ</span><b id="o-key">–</b></div>
+      </div>
+      <div class="trees-wrap">
+        <div class="trees-label"><span>Ծառերի էֆեկտ</span><b id="o-tree">–</b></div>
+        <div class="trees" id="trees" aria-hidden="true"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <footer class="footer">
   <div class="wrap">
     <p><b>Regenza</b> · Green Innovation Hackathon 2026 · Թիմի անդամներ՝ Անահիտ Բարեղամյան, Արեն Վարդանյան · Մենթոր՝ Անահիտ Պետրոսյան</p>
@@ -416,6 +462,6 @@
   </div>
 </footer>
 
-<script src="assets/app.js?v=6"></script>
+<script src="assets/app.js?v=7"></script>
 </body>
 </html>

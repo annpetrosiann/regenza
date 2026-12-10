@@ -246,3 +246,61 @@ main().catch((err) => {
     if (e.key === "ArrowRight") show(at + 1);
   });
 })();
+
+// ---------------- impact: count-up numbers and the per-bottle calculator ----------------
+// Per-bottle factors come from the team's 1-year scenario: 100,000 bottles (with caps) ->
+// 3,000 kg CO2, 2,000 kg raw material, 3,600 kWh, 150 trees, 20,000 keychains (5 caps each).
+(function initImpact() {
+  const sec = document.getElementById("impact");
+  if (!sec) return;
+  const PER = { co2: 3000 / 100000, raw: 2000 / 100000, kwh: 3600 / 100000, tree: 150 / 100000, key: 1 / 5 };
+  const nf = (x, d = 0) => x.toLocaleString("en-US", { minimumFractionDigits: d, maximumFractionDigits: d });
+
+  // count-up when the cards scroll into view
+  const counters = [...sec.querySelectorAll(".count")];
+  const run = () => counters.forEach((el) => {
+    const to = +el.dataset.to, pre = el.dataset.pre || "", t0 = performance.now(), dur = 1400;
+    const step = (t) => {
+      const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+      el.textContent = pre + nf(Math.round(to * e));
+      if (k < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  });
+  if ("IntersectionObserver" in window) {
+    const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { run(); io.disconnect(); } }, { threshold: 0.3 });
+    io.observe(sec.querySelector(".impact-grid"));
+  } else run();
+
+  // trees: 150 = the 10-device scenario
+  const leaf = "M12 1 L18 9 H15 L20 16 H13.5 V23 H10.5 V16 H4 L9 9 H6 Z";
+  const treesBox = document.getElementById("trees");
+  treesBox.innerHTML = Array.from({ length: 150 }, (_, i) =>
+    `<div class="tree"><svg viewBox="0 0 24 24"><path class="bg" d="${leaf}"/><clipPath id="tc${i}"><rect x="0" y="24" width="24" height="0"/></clipPath><path class="fg" d="${leaf}" clip-path="url(#tc${i})"/></svg></div>`).join("");
+  const clips = [...treesBox.querySelectorAll("clipPath rect")];
+
+  // slider on a log scale: 0..1000 -> 1..100,000 bottles
+  const slider = document.getElementById("nb");
+  const toN = (v) => Math.max(1, Math.round(Math.pow(10, (v / 1000) * 5)));
+  const toV = (n) => Math.round((Math.log10(n) / 5) * 1000);
+  const render = (n) => {
+    document.getElementById("nb-out").textContent = nf(n);
+    const co2 = n * PER.co2, raw = n * PER.raw, kwh = n * PER.kwh, trees = n * PER.tree;
+    document.getElementById("o-co2").textContent = co2 < 10 ? `${nf(co2, 2)} կգ` : `${nf(co2)} կգ`;
+    document.getElementById("o-raw").textContent = raw < 10 ? `${nf(raw, 2)} կգ` : `${nf(raw)} կգ`;
+    document.getElementById("o-kwh").textContent = kwh < 10 ? `${nf(kwh, 2)} կՎտ/ժ` : `${nf(kwh)} կՎտ/ժ`;
+    document.getElementById("o-key").textContent = nf(Math.floor(n * PER.key));
+    document.getElementById("o-tree").textContent = trees < 10 ? nf(trees, 2) : nf(trees, 1);
+    clips.forEach((r, i) => { const f = Math.max(0, Math.min(1, trees - i)); r.setAttribute("y", 24 - 24 * f); r.setAttribute("height", 24 * f); });
+    document.querySelectorAll("#nb-presets button").forEach((b) => b.classList.toggle("on", +b.dataset.n === n));
+  };
+  slider.addEventListener("input", () => render(toN(+slider.value)));
+  document.getElementById("nb-presets").addEventListener("click", (e) => {
+    const n = +e.target.dataset.n;
+    if (!n) return;
+    slider.value = toV(n);
+    render(n);
+  });
+  slider.value = toV(50);
+  render(50);
+})();
