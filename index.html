@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Regenza: recycling and air quality in Armenia</title>
+  <meta name="description" content="Regenza links recycling to real air-quality data from 232 monitoring points in Armenia, 2020–2025.">
+  <link rel="stylesheet" href="assets/style.css">
+  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js" charset="utf-8"></script>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="#top">Regenza</a>
+    <nav>
+      <a href="#idea">Idea</a>
+      <a href="#dashboard">Air dashboard</a>
+      <a href="#impact">Recycling impact</a>
+      <a href="#methods">Data &amp; methods</a>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="wrap">
+    <p class="kicker">Hackathon project · Air quality in Armenia</p>
+    <h1>Every bottle recycled,<br>measured in <span>cleaner air</span>.</h1>
+    <p class="lead">Regenza connects recycling with real air-quality data. We cleaned six years of government monitoring data, mapped it, and calculated what recycling saves.</p>
+    <div class="stats">
+      <div class="stat warn"><b id="hero-yerevan">–</b><span>µg/m³ average NO₂ in Yerevan, 2020–2025: <em id="hero-times">–</em> the WHO annual guideline of 10</span></div>
+      <div class="stat"><b id="hero-points">–</b><span>monitoring points in <em id="hero-cities">–</em> cities, weekly and daily samples</span></div>
+      <div class="stat"><b id="hero-above">–</b><span>of the cities are above the WHO annual NO₂ guideline</span></div>
+    </div>
+    <a class="button" href="#dashboard">Explore the data</a>
+  </div>
+</section>
+
+<!-- IDEA -->
+<section id="idea" class="section">
+  <div class="wrap">
+    <p class="kicker">01 · The idea</p>
+    <h2>From "I recycled a bottle" to "my city's air"</h2>
+    <p class="lead">Armenia measures its air at 232 points, but almost nobody outside the agency sees that data. Regenza makes it visible, and links each recycled bottle to what it saved: energy, CO₂, and pollution that never reached the air.</p>
+
+    <ol class="chain">
+      <li><b>1. Recycle</b><span>A bottle is recycled instead of thrown away or burned.</span><small>about 25 g of PET</small></li>
+      <li><b>2. Save</b><span>Energy, CO₂, water and landfill space saved.</span><small>impact factors per tonne</small></li>
+      <li class="bridge"><b>3. Cleaner air</b><span>Plastic that isn't burned releases no dust (PM), NO₂ or SO₂.</span><small>EMEP/EEA Guidebook 5C2</small></li>
+      <li><b>4. See it</b><span>Real pollution levels by city and point, on a map.</span><small>government monitoring data</small></li>
+    </ol>
+
+    <div class="grid3">
+      <div class="card"><h3>Citizens</h3><p>See how clean the air is where they live, and what their recycling saves.</p></div>
+      <div class="card"><h3>Municipalities</h3><p>A dashboard of trends, the most polluted areas, and where recycling points help most.</p></div>
+      <div class="card"><h3>Sponsors</h3><p>Shops and cafés fund rewards for recycling and get a measured eco impact in return.</p></div>
+    </div>
+
+    <div class="grid2">
+      <div class="card soft">
+        <h3>Why it fits the hackathon</h3>
+        <ul>
+          <li><b>Option B</b>: our own problem, built on the provided air-monitoring data.</li>
+          <li>Covers the <b>Challenge 1</b> deliverable: an interactive map and dashboard with city, pollutant and period filters.</li>
+          <li>Matches two examples from the brief: a citizen tool ("How is the air in my city?") and policy "what if" scenarios.</li>
+        </ul>
+      </div>
+      <div class="card soft">
+        <h3>What comes next</h3>
+        <ul>
+          <li>A mobile app: scan a bottle at a smart bin, earn points, see the air near the bin.</li>
+          <li>Double points for recycling in the most polluted areas.</li>
+          <li>Satellite NO₂ (Copernicus Sentinel-5P) to find hotspots between monitoring points.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DASHBOARD -->
+<section id="dashboard" class="section alt">
+  <div class="wrap">
+    <p class="kicker">02 · Air-quality dashboard</p>
+    <h2>Air quality in Armenia, 2020–2025</h2>
+    <p class="lead">Pick a sampling method, a pollutant, cities and years. All values are in µg/m³.</p>
+
+    <div class="controls card">
+      <div class="control">
+        <label>Sampling</label>
+        <div class="seg" id="method">
+          <button data-v="passive" class="on">Passive · weekly · 216 points</button>
+          <button data-v="active">Active · daily · 16 stations</button>
+        </div>
+      </div>
+      <div class="control">
+        <label for="pollutant">Pollutant</label>
+        <select id="pollutant"></select>
+      </div>
+      <div class="control">
+        <label>Years</label>
+        <div class="years"><select id="y0"></select><span>to</span><select id="y1"></select></div>
+      </div>
+      <div class="control wide">
+        <label>Cities <button class="link" id="all-cities">select all</button></label>
+        <div class="chips" id="cities"></div>
+      </div>
+    </div>
+
+    <div class="kpis">
+      <div class="kpi"><span>Average</span><b id="k-avg">–</b></div>
+      <div class="kpi"><span>Most polluted city</span><b id="k-city">–</b></div>
+      <div class="kpi"><span id="k-above-label">Points above WHO limit</span><b id="k-above">–</b></div>
+    </div>
+    <p class="note" id="who-note"></p>
+
+    <div class="card chart"><h3>Monitoring points</h3><div id="map" class="plot tall"></div></div>
+    <div class="grid2">
+      <div class="card chart"><h3>Change over the years</h3><div id="trend" class="plot"></div></div>
+      <div class="card chart"><h3>Seasons: average by month</h3><div id="season" class="plot"></div></div>
+    </div>
+    <div class="card chart">
+      <h3>10 most polluted points</h3>
+      <table class="table" id="top-points"><thead><tr><th>#</th><th>Point</th><th>City</th><th>Average, µg/m³</th><th>vs WHO</th></tr></thead><tbody></tbody></table>
+    </div>
+  </div>
+</section>
+
+<!-- IMPACT -->
+<section id="impact" class="section">
+  <div class="wrap">
+    <p class="kicker">03 · Recycling impact</p>
+    <h2>What recycling PET bottles saves</h2>
+    <p class="lead">Move the slider to see the savings. The factors come from our PET recycling impact estimates (per tonne of PET); ranges use their middle value.</p>
+
+    <div class="card calc">
+      <div class="calc-in">
+        <label for="bottles">Bottles recycled: <b id="bottles-out">40</b></label>
+        <input type="range" id="bottles" min="1" max="1000" value="40">
+        <div class="seg small" id="size">
+          <button data-g="25" class="on">0.5 L bottle (25 g)</button>
+          <button data-g="40">1.5 L bottle (40 g)</button>
+        </div>
+      </div>
+      <div class="calc-out">
+        <div class="kpi"><span>Energy saved</span><b id="c-kwh">–</b></div>
+        <div class="kpi"><span>CO₂ avoided</span><b id="c-co2">–</b></div>
+        <div class="kpi"><span>Water saved</span><b id="c-water">–</b></div>
+        <div class="kpi"><span>Landfill space saved</span><b id="c-landfill">–</b></div>
+      </div>
+      <p class="compare" id="c-compare"></p>
+    </div>
+
+    <div class="grid2">
+      <div class="card">
+        <h3>Impact factors</h3>
+        <table class="table">
+          <thead><tr><th>Saving</th><th>Per tonne of PET</th><th>Used here, per kg</th></tr></thead>
+          <tbody>
+            <tr><td>Energy</td><td>5,774 kWh</td><td>5.77 kWh</td></tr>
+            <tr><td>CO₂ avoided</td><td>1.5–3 t</td><td>2.25 kg</td></tr>
+            <tr><td>Water</td><td>3–5 m³</td><td>4 L</td></tr>
+            <tr><td>Landfill space</td><td>4–7 m³</td><td>5.5 L</td></tr>
+            <tr><td>Air pollution not burned</td><td colspan="2">EMEP/EEA Guidebook ch. 5C2 (to be added)</td></tr>
+          </tbody>
+        </table>
+        <p class="note">1 tonne of PET ≈ 39,000 bottles of 0.5 L. These are estimates, not guaranteed savings per bottle.</p>
+      </div>
+      <div class="card soft">
+        <h3>A city-scale example</h3>
+        <p id="scenario"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- METHODS -->
+<section id="methods" class="section alt">
+  <div class="wrap">
+    <p class="kicker">04 · Data &amp; methods</p>
+    <h2>Where the numbers come from</h2>
+    <div class="grid2">
+      <div class="card">
+        <h3>Sources</h3>
+        <ul>
+          <li><b>Air monitoring</b>: Hydrometeorology and Monitoring Center of Armenia (provided by the hackathon). <span id="m-ranges"></span></li>
+          <li><b>WHO Global Air Quality Guidelines</b> (2021): NO₂ annual 10 µg/m³, NO₂ 24-hour 25, SO₂ 24-hour 40.</li>
+          <li><b>PET recycling impact estimates</b>: savings per tonne of recycled PET.</li>
+          <li><b>EMEP/EEA Air Pollutant Emission Inventory Guidebook</b>, ch. 5C2 "Open burning of waste": for the air bridge (factor still to be added).</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>How we cleaned the data</h3>
+        <ol id="m-steps"></ol>
+      </div>
+    </div>
+    <div class="card">
+      <h3>Limitations</h3>
+      <ul>
+        <li>Passive (weekly) and active (daily) results use different methods and can't be compared directly, so the dashboard shows one method at a time.</li>
+        <li>Averages are means of monthly or yearly values per point; points with fewer samples count equally.</li>
+        <li>The PM type (PM10, PM2.5 or total dust) is not stated in the data, so PM is not compared with WHO limits.</li>
+        <li>The SO₂ guideline is for 24 hours; comparing it with longer averages is only a rough reference.</li>
+        <li>The air bridge assumes recycled plastic would otherwise be burned. That is an estimate, not a measurement.</li>
+      </ul>
+    </div>
+    <p class="note">Reproduce it: <code>python scripts/build_data.py "Air Monitoring.xlsx"</code> rebuilds every file in <code>data/</code>.</p>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="wrap">
+    <b>Regenza</b> · Hackathon project, 2026 · <a href="https://github.com/annpetrosiann/regenza">Source code on GitHub</a>
+  </div>
+</footer>
+
+<script src="assets/app.js"></script>
+</body>
+</html>
