@@ -1,10 +1,13 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="hy">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Regenza: recycling and air quality in Armenia</title>
-  <meta name="description" content="Regenza links recycling to real air-quality data from 232 monitoring points in Armenia, 2020–2025.">
+  <title>Regenza՝ պլաստիկը և օդի որակը Հայաստանում</title>
+  <meta name="description" content="Այրվող պլաստիկն աղտոտում է Հայաստանի օդը։ Իրական տվյալներ 232 դիտակետից, 2020–2025։">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Armenian:wght@400;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/style.css">
   <script src="https://cdn.plot.ly/plotly-2.35.2.min.js" charset="utf-8"></script>
 </head>
@@ -14,203 +17,168 @@
   <div class="wrap nav-inner">
     <a class="brand" href="#top">Regenza</a>
     <nav>
-      <a href="#idea">Idea</a>
-      <a href="#dashboard">Air dashboard</a>
-      <a href="#impact">Recycling impact</a>
-      <a href="#methods">Data &amp; methods</a>
+      <a href="#problem">Առկա խնդիր</a>
+      <a href="#pollutants">Աղտոտիչներ</a>
+      <a href="#dashboard">Տվյալներ</a>
     </nav>
   </div>
 </header>
 
 <!-- HERO -->
-<section class="hero" id="top">
+<section class="hero smoke" id="top">
   <div class="wrap">
-    <p class="kicker">Hackathon project · Air quality in Armenia</p>
-    <h1>Every bottle recycled,<br>measured in <span>cleaner air</span>.</h1>
-    <p class="lead">Regenza connects recycling with real air-quality data. We cleaned six years of government monitoring data, mapped it, and calculated what recycling saves.</p>
+    <p class="kicker">Regenza · Green Innovation Hackathon 2026</p>
+    <h1>Այրվող պլաստիկը թունավորում է <span>մեր օդը</span>։</h1>
+    <p class="lead">Հայաստանում պլաստիկ թափոնի մեծ մասը չի վերամշակվում։ Այն հայտնվում է աղբավայրերում, բակերում և վառարաններում, որտեղ հաճախ այրվում է։ Այդ ծուխը թունավոր է, և մենք այն շնչում ենք ամեն օր։</p>
     <div class="stats">
-      <div class="stat warn"><b id="hero-yerevan">–</b><span>µg/m³ average NO₂ in Yerevan, 2020–2025: <em id="hero-times">–</em> the WHO annual guideline of 10</span></div>
-      <div class="stat"><b id="hero-points">–</b><span>monitoring points in <em id="hero-cities">–</em> cities, weekly and daily samples</span></div>
-      <div class="stat"><b id="hero-above">–</b><span>of the cities are above the WHO annual NO₂ guideline</span></div>
+      <div class="stat warn"><b><em id="hero-yerevan">–</em> <small>մկգ/մ³</small></b><span>NO₂-ի միջին տարեկան մակարդակը Երևանում (2020–2025 թթ.)՝ ԱՀԿ ուղեցույցային արժեքից <em id="hero-times">–</em> անգամ բարձր։</span></div>
+      <div class="stat warn"><b id="hero-above">–</b><span>Քաղաքներից <em id="hero-above-n">–</em>-ում NO₂-ի մակարդակը գերազանցում է ԱՀԿ տարեկան ուղեցույցային արժեքը (10 մկգ/մ³)։</span></div>
+      <div class="stat"><b><em id="hero-points">–</em> <small>դիտակետ</small></b><span><em id="hero-cities">–</em> քաղաքում՝ պետական մոնիթորինգի իրական տվյալներ։</span></div>
     </div>
-    <a class="button" href="#dashboard">Explore the data</a>
+    <a class="button" href="#problem">Տեսնել խնդիրը ↓</a>
+    <p class="team">Թիմի անդամներ՝ Անահիտ Բարեղամյան, Արեն Վարդանյան · Մենթոր՝ Անահիտ Պետրոսյան</p>
+  </div>
+  <p class="photo-credit">Լուսանկարը՝ Sumaira Abdulali, CC BY-SA 4.0</p>
+</section>
+
+<!-- PROBLEM -->
+<section id="problem" class="section">
+  <div class="wrap">
+    <p class="kicker">01 · Առկա խնդիր</p>
+    <h2>Պլաստիկը չի անհետանում․ այն վերածվում է թունավոր ծխի։</h2>
+    <p class="lead">Երբ պլաստիկ թափոնները չեն հավաքվում և չեն ուղարկվում վերամշակման, դրանք հաճախ այրվում են բաց երկնքի տակ։ Պլաստիկի այրումը սովորաբար տեղի է ունենում ցածր ջերմաստիճանում և ոչ ամբողջական այրման պայմաններում, ինչի հետևանքով օդ են արտանետվում տասնյակ վնասակար նյութեր։</p>
+
+
+    <div class="photos">
+      <figure>
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/Open_burning_of_household_waste_in_Irawo%2C_Atisbo%2C_Oyo_State%2C_Nigeria.jpg/960px-Open_burning_of_household_waste_in_Irawo%2C_Atisbo%2C_Oyo_State%2C_Nigeria.jpg" alt="Կենցաղային աղբի բաց այրում" loading="lazy">
+        <figcaption><b>Աղբի այրում</b>Աղբը հաճախ այրում են հենց բակերում կամ ճանապարհների եզրերին՝ պարզապես դրանից արագ ազատվելու համար։</figcaption>
+      </figure>
+      <figure>
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a7/Burning_fire_from_plastic_materials.jpg/960px-Burning_fire_from_plastic_materials.jpg" alt="Այրվող պլաստիկ" loading="lazy">
+        <figcaption><b>Պլաստիկի այրում</b>Պլաստիկը հալվում է, մխում և այրվում ոչ ամբողջությամբ։ Այդ ընթացքում առաջանում են առողջության համար վտանգավոր նյութեր։</figcaption>
+      </figure>
+      <figure>
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e8/Thick_smoke_from_burning_plastic_materials_01.jpg/960px-Thick_smoke_from_burning_plastic_materials_01.jpg" alt="Թանձր սև ծուխ" loading="lazy">
+        <figcaption><b>Այրվող պլաստիկից առաջացող ծուխ</b>Սև ծուխը պարունակում է մուր և մանր մասնիկներ, որոնց վրա կարող են կուտակվել դիօքսիններ և այլ քաղցկեղածին միացություններ։</figcaption>
+      </figure>
+    </div>
   </div>
 </section>
 
-<!-- IDEA -->
-<section id="idea" class="section">
+<!-- POLLUTANTS -->
+<section id="pollutants" class="section dark">
   <div class="wrap">
-    <p class="kicker">01 · The idea</p>
-    <h2>From "I recycled a bottle" to "my city's air"</h2>
-    <p class="lead">Armenia measures its air at 232 points, but almost nobody outside the agency sees that data. Regenza makes it visible, and links each recycled bottle to what it saved: energy, CO₂, and pollution that never reached the air.</p>
+    <p class="kicker">Ինչ կա ծխի մեջ</p>
+    <h2>Ինչ է արտանետում այրվող պլաստիկը</h2>
+    <p class="lead">Կանաչ նշանով առանձնացված նյութերը չափվում են Հայաստանի պետական մոնիթորինգի ցանցի միջոցով։ Դրանց իրական մակարդակներին կարող եք ծանոթանալ ստորև ներկայացված քարտեզում։</p>
 
-    <ol class="chain">
-      <li><b>1. Recycle</b><span>A bottle is recycled instead of thrown away or burned.</span><small>about 25 g of PET</small></li>
-      <li><b>2. Save</b><span>Energy, CO₂, water and landfill space saved.</span><small>impact factors per tonne</small></li>
-      <li class="bridge"><b>3. Cleaner air</b><span>Plastic that isn't burned releases no dust (PM), NO₂ or SO₂.</span><small>EMEP/EEA Guidebook 5C2</small></li>
-      <li><b>4. See it</b><span>Real pollution levels by city and point, on a map.</span><small>government monitoring data</small></li>
-    </ol>
+    <div class="smoke-grid">
+      <svg class="fire" viewBox="0 -24 360 444" role="img" aria-label="Այրվող պլաստիկի կույտ և ծխի մեջ աղտոտիչներ">
+        <defs>
+          <radialGradient id="glow" cx="50%" cy="85%" r="60%"><stop offset="0" stop-color="#ff9a3c" stop-opacity=".55"/><stop offset="1" stop-color="#ff9a3c" stop-opacity="0"/></radialGradient>
+          <linearGradient id="flame" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ff5a1f"/><stop offset=".6" stop-color="#ffb020"/><stop offset="1" stop-color="#ffe17a"/></linearGradient>
+        </defs>
+        <ellipse cx="180" cy="370" rx="170" ry="60" fill="url(#glow)"/>
+        <g class="puffs" fill="#3b403e">
+          <circle class="p1" cx="170" cy="250" r="46"/><circle class="p2" cx="210" cy="200" r="54"/>
+          <circle class="p3" cx="150" cy="150" r="58"/><circle class="p4" cx="205" cy="95" r="62"/><circle class="p5" cx="160" cy="50" r="56"/>
+        </g>
+        <g class="tags">
+          <g class="t1"><rect x="96" y="226" width="64" height="26" rx="13" class="m"/><text x="128" y="244">PM2.5</text></g>
+          <g class="t2"><rect x="200" y="186" width="54" height="26" rx="13" class="m"/><text x="227" y="204">NO₂</text></g>
+          <g class="t3"><rect x="112" y="150" width="54" height="26" rx="13" class="m"/><text x="139" y="168">SO₂</text></g>
+          <g class="t4"><rect x="196" y="118" width="46" height="26" rx="13"/><text x="219" y="136">CO</text></g>
+          <g class="t5"><rect x="110" y="88" width="96" height="26" rx="13" class="d"/><text x="158" y="106">Դիօքսիններ</text></g>
+          <g class="t6"><rect x="210" y="66" width="50" height="26" rx="13" class="d"/><text x="235" y="84">ՊԱԱ</text></g>
+          <g class="t7"><rect x="118" y="34" width="74" height="26" rx="13"/><text x="155" y="52">Բենզոլ</text></g>
+          <g class="t8"><rect x="200" y="20" width="48" height="26" rx="13"/><text x="224" y="38">HCl</text></g>
+        </g>
+        <g class="flames">
+          <path class="f1" d="M120 340 C110 300 140 290 135 255 C160 280 170 300 165 340 Z" fill="url(#flame)"/>
+          <path class="f2" d="M160 345 C150 290 190 280 180 225 C215 265 225 300 210 345 Z" fill="url(#flame)"/>
+          <path class="f3" d="M200 342 C195 305 225 295 225 265 C245 290 250 315 240 342 Z" fill="url(#flame)"/>
+        </g>
+        <g class="pile">
+          <path d="M60 395 Q180 320 300 395 Z" fill="#2b2f2d"/>
+          <rect x="95" y="352" width="22" height="44" rx="6" fill="#5fb0d9" transform="rotate(-35 106 374)"/>
+          <rect x="150" y="345" width="20" height="40" rx="6" fill="#8fd0b0" transform="rotate(20 160 365)"/>
+          <rect x="225" y="350" width="22" height="44" rx="6" fill="#e8e3d0" transform="rotate(60 236 372)"/>
+          <path d="M180 360 q20 -18 40 0 q-8 22 -40 0" fill="#d96a6a"/>
+          <rect x="250" y="362" width="18" height="30" rx="5" fill="#5fb0d9" transform="rotate(-70 259 377)"/>
+        </g>
+      </svg>
 
-    <div class="grid3">
-      <div class="card"><h3>Citizens</h3><p>See how clean the air is where they live, and what their recycling saves.</p></div>
-      <div class="card"><h3>Municipalities</h3><p>A dashboard of trends, the most polluted areas, and where recycling points help most.</p></div>
-      <div class="card"><h3>Sponsors</h3><p>Shops and cafés fund rewards for recycling and get a measured eco impact in return.</p></div>
-    </div>
-
-    <div class="grid2">
-      <div class="card soft">
-        <h3>Why it fits the hackathon</h3>
-        <ul>
-          <li><b>Option B</b>: our own problem, built on the provided air-monitoring data.</li>
-          <li>Covers the <b>Challenge 1</b> deliverable: an interactive map and dashboard with city, pollutant and period filters.</li>
-          <li>Matches two examples from the brief: a citizen tool ("How is the air in my city?") and policy "what if" scenarios.</li>
-        </ul>
+      <div class="pgrid">
+        <div class="pcard measured"><span class="tag">Չափվում է Հայաստանում</span><h3>PM2.5 / PM10 · Կախված մասնիկներ</h3><p>Մանր փոշու մասնիկները ներթափանցում են թոքերի խորքային հատվածներ, իսկ ամենափոքր մասնիկները կարող են անցնել նաև արյան շրջանառություն։ Դրանք կապված են սրտանոթային և շնչառական հիվանդությունների, ինչպես նաև վաղաժամ մահվան ռիսկի հետ։</p></div>
+        <div class="pcard measured"><span class="tag">Չափվում է Հայաստանում</span><h3>NO₂ · Ազոտի երկօքսիդ</h3><p>Գրգռում է շնչուղիները և կարող է սրել ասթման, հատկապես երեխաների շրջանում։</p></div>
+        <div class="pcard measured"><span class="tag">Չափվում է Հայաստանում</span><h3>SO₂ · Ծծմբի երկօքսիդ</h3><p>Գրգռում է աչքերը և շնչուղիները, ինչպես նաև նպաստում է թթվային տեղումների առաջացմանը։</p></div>
+        <div class="pcard"><h3>CO · Ածխածնի մոնօքսիդ (շմոլ գազ)</h3><p>Անգույն և անհոտ գազ է, որը խանգարում է արյան միջոցով թթվածնի տեղափոխմանը և կարող է առաջացնել թթվածնային անբավարարություն։</p></div>
+        <div class="pcard danger"><span class="tag">Քաղցկեղածին</span><h3>Դիօքսիններ և ֆուրաններ</h3><p>Խիստ վտանգավոր և կայուն օրգանական աղտոտիչներ են։ Դրանք կարող են կուտակվել հողում, բուսականության և կենդանական ծագման սննդամթերքի՝ կաթի, մսի և ձվի մեջ։</p></div>
+        <div class="pcard danger"><span class="tag">Քաղցկեղածին</span><h3>ՊԱԱ · Պոլիցիկլիկ արոմատիկ ածխաջրածիններ</h3><p>Առաջանում են ոչ ամբողջական այրման ընթացքում և կարող են մուրի ու մանր մասնիկների միջոցով ներթափանցել շնչառական համակարգ։</p></div>
+        <div class="pcard"><h3>Բենզոլ և ստիրոլ · Ցնդող օրգանական միացություններ</h3><p>Կարող են վնասել նյարդային համակարգը։ Բենզոլը հայտնի քաղցկեղածին նյութ է։</p></div>
+        <div class="pcard"><h3>HCl և ծանր մետաղներ</h3><p>PVC-ի այրման հետևանքով կարող է արտանետվել քլորաջրածին (HCl), իսկ որոշ պլաստիկների հավելանյութերից՝ կապար և կադմիում։</p></div>
       </div>
-      <div class="card soft">
-        <h3>What comes next</h3>
-        <ul>
-          <li>A mobile app: scan a bottle at a smart bin, earn points, see the air near the bin.</li>
-          <li>Double points for recycling in the most polluted areas.</li>
-          <li>Satellite NO₂ (Copernicus Sentinel-5P) to find hotspots between monitoring points.</li>
-        </ul>
-      </div>
     </div>
+    <p class="note light">Աղբյուրներ՝ Առողջապահության համաշխարհային կազմակերպություն (ԱՀԿ), ՄԱԿ-ի շրջակա միջավայրի ծրագիր (UNEP), EMEP/EEA արտանետումների ուղեցույց (գլուխ 5C2՝ թափոնների բաց այրում)։</p>
   </div>
 </section>
 
 <!-- DASHBOARD -->
 <section id="dashboard" class="section alt">
   <div class="wrap">
-    <p class="kicker">02 · Air-quality dashboard</p>
-    <h2>Air quality in Armenia, 2020–2025</h2>
-    <p class="lead">Pick a sampling method, a pollutant, cities and years. All values are in µg/m³.</p>
+    <p class="kicker">Իրական տվյալներ</p>
+    <h2>Ի՞նչ են ցույց տալիս Հայաստանի օդի որակի տվյալները (2020–2025 թթ.)։</h2>
+    <p class="lead">Հայաստանի շրջակա միջավայրի մոնիթորինգի կենտրոնի չափումների տվյալներ։<br>
+    Ընտրեք չափման մեթոդը, աղտոտիչը, քաղաքներն ու տարիները՝ օդի որակի փոփոխությունները ուսումնասիրելու համար։<br>
+    Բոլոր արժեքները ներկայացված են մկգ/մ³-ով։</p>
 
     <div class="controls card">
       <div class="control">
-        <label>Sampling</label>
+        <label>Չափման եղանակ</label>
         <div class="seg" id="method">
-          <button data-v="passive" class="on">Passive · weekly · 216 points</button>
-          <button data-v="active">Active · daily · 16 stations</button>
+          <button data-v="passive" class="on">Պասիվ · շաբաթական · 216 կետ</button>
+          <button data-v="active">Ակտիվ · օրական · 16 կայան</button>
         </div>
       </div>
       <div class="control">
-        <label for="pollutant">Pollutant</label>
+        <label for="pollutant">Աղտոտիչ</label>
         <select id="pollutant"></select>
       </div>
       <div class="control">
-        <label>Years</label>
-        <div class="years"><select id="y0"></select><span>to</span><select id="y1"></select></div>
+        <label>Տարիներ</label>
+        <div class="years"><select id="y0"></select><span>–</span><select id="y1"></select></div>
       </div>
       <div class="control wide">
-        <label>Cities <button class="link" id="all-cities">select all</button></label>
+        <label>Քաղաքներ <button class="link" id="all-cities">ընտրել բոլորը</button></label>
         <div class="chips" id="cities"></div>
       </div>
     </div>
 
     <div class="kpis">
-      <div class="kpi"><span>Average</span><b id="k-avg">–</b></div>
-      <div class="kpi"><span>Most polluted city</span><b id="k-city">–</b></div>
-      <div class="kpi"><span id="k-above-label">Points above WHO limit</span><b id="k-above">–</b></div>
+      <div class="kpi"><span>Միջին</span><b id="k-avg">–</b></div>
+      <div class="kpi"><span>Ամենաաղտոտված քաղաքը</span><b id="k-city">–</b></div>
+      <div class="kpi"><span id="k-above-label">ԱՀԿ ուղեցույցից բարձր կետեր</span><b id="k-above">–</b></div>
     </div>
     <p class="note" id="who-note"></p>
 
-    <div class="card chart"><h3>Monitoring points</h3><div id="map" class="plot tall"></div></div>
+    <div class="card chart"><h3>Դիտակետերը քարտեզի վրա</h3><div id="map" class="plot tall"></div></div>
     <div class="grid2">
-      <div class="card chart"><h3>Change over the years</h3><div id="trend" class="plot"></div></div>
-      <div class="card chart"><h3>Seasons: average by month</h3><div id="season" class="plot"></div></div>
+      <div class="card chart"><h3>Փոփոխությունը տարիների ընթացքում</h3><div id="trend" class="plot"></div></div>
+      <div class="card chart"><h3>Ըստ ամիսների</h3><div id="season" class="plot"></div>
+        <p class="note">Ձմռանը մակարդակն ավելի բարձր է։ Հնարավոր պատճառներից մեկը ջեռուցման սեզոնն է, երբ ավելի շատ վառելիք և թափոն է այրվում։</p></div>
     </div>
     <div class="card chart">
-      <h3>10 most polluted points</h3>
-      <table class="table" id="top-points"><thead><tr><th>#</th><th>Point</th><th>City</th><th>Average, µg/m³</th><th>vs WHO</th></tr></thead><tbody></tbody></table>
+      <h3>10 ամենաաղտոտված կետերը</h3>
+      <table class="table" id="top-points"><thead><tr><th>#</th><th>Կետ</th><th>Քաղաք</th><th>Միջին, մկգ/մ³</th><th>ԱՀԿ-ի համեմատ</th></tr></thead><tbody></tbody></table>
     </div>
-  </div>
-</section>
-
-<!-- IMPACT -->
-<section id="impact" class="section">
-  <div class="wrap">
-    <p class="kicker">03 · Recycling impact</p>
-    <h2>What recycling PET bottles saves</h2>
-    <p class="lead">Move the slider to see the savings. The factors come from our PET recycling impact estimates (per tonne of PET); ranges use their middle value.</p>
-
-    <div class="card calc">
-      <div class="calc-in">
-        <label for="bottles">Bottles recycled: <b id="bottles-out">40</b></label>
-        <input type="range" id="bottles" min="1" max="1000" value="40">
-        <div class="seg small" id="size">
-          <button data-g="25" class="on">0.5 L bottle (25 g)</button>
-          <button data-g="40">1.5 L bottle (40 g)</button>
-        </div>
-      </div>
-      <div class="calc-out">
-        <div class="kpi"><span>Energy saved</span><b id="c-kwh">–</b></div>
-        <div class="kpi"><span>CO₂ avoided</span><b id="c-co2">–</b></div>
-        <div class="kpi"><span>Water saved</span><b id="c-water">–</b></div>
-        <div class="kpi"><span>Landfill space saved</span><b id="c-landfill">–</b></div>
-      </div>
-      <p class="compare" id="c-compare"></p>
-    </div>
-
-    <div class="grid2">
-      <div class="card">
-        <h3>Impact factors</h3>
-        <table class="table">
-          <thead><tr><th>Saving</th><th>Per tonne of PET</th><th>Used here, per kg</th></tr></thead>
-          <tbody>
-            <tr><td>Energy</td><td>5,774 kWh</td><td>5.77 kWh</td></tr>
-            <tr><td>CO₂ avoided</td><td>1.5–3 t</td><td>2.25 kg</td></tr>
-            <tr><td>Water</td><td>3–5 m³</td><td>4 L</td></tr>
-            <tr><td>Landfill space</td><td>4–7 m³</td><td>5.5 L</td></tr>
-            <tr><td>Air pollution not burned</td><td colspan="2">EMEP/EEA Guidebook ch. 5C2 (to be added)</td></tr>
-          </tbody>
-        </table>
-        <p class="note">1 tonne of PET ≈ 39,000 bottles of 0.5 L. These are estimates, not guaranteed savings per bottle.</p>
-      </div>
-      <div class="card soft">
-        <h3>A city-scale example</h3>
-        <p id="scenario"></p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- METHODS -->
-<section id="methods" class="section alt">
-  <div class="wrap">
-    <p class="kicker">04 · Data &amp; methods</p>
-    <h2>Where the numbers come from</h2>
-    <div class="grid2">
-      <div class="card">
-        <h3>Sources</h3>
-        <ul>
-          <li><b>Air monitoring</b>: Hydrometeorology and Monitoring Center of Armenia (provided by the hackathon). <span id="m-ranges"></span></li>
-          <li><b>WHO Global Air Quality Guidelines</b> (2021): NO₂ annual 10 µg/m³, NO₂ 24-hour 25, SO₂ 24-hour 40.</li>
-          <li><b>PET recycling impact estimates</b>: savings per tonne of recycled PET.</li>
-          <li><b>EMEP/EEA Air Pollutant Emission Inventory Guidebook</b>, ch. 5C2 "Open burning of waste": for the air bridge (factor still to be added).</li>
-        </ul>
-      </div>
-      <div class="card">
-        <h3>How we cleaned the data</h3>
-        <ol id="m-steps"></ol>
-      </div>
-    </div>
-    <div class="card">
-      <h3>Limitations</h3>
-      <ul>
-        <li>Passive (weekly) and active (daily) results use different methods and can't be compared directly, so the dashboard shows one method at a time.</li>
-        <li>Averages are means of monthly or yearly values per point; points with fewer samples count equally.</li>
-        <li>The PM type (PM10, PM2.5 or total dust) is not stated in the data, so PM is not compared with WHO limits.</li>
-        <li>The SO₂ guideline is for 24 hours; comparing it with longer averages is only a rough reference.</li>
-        <li>The air bridge assumes recycled plastic would otherwise be burned. That is an estimate, not a measurement.</li>
-      </ul>
-    </div>
-    <p class="note">Reproduce it: <code>python scripts/build_data.py "Air Monitoring.xlsx"</code> rebuilds every file in <code>data/</code>.</p>
   </div>
 </section>
 
 <footer class="footer">
   <div class="wrap">
-    <b>Regenza</b> · Hackathon project, 2026 · <a href="https://github.com/annpetrosiann/regenza">Source code on GitHub</a>
+    <p><b>Regenza</b> · Green Innovation Hackathon 2026 · Թիմի անդամներ՝ Անահիտ Բարեղամյան, Արեն Վարդանյան · Մենթոր՝ Անահիտ Պետրոսյան</p>
+    <p class="credits">Օդի տվյալները՝ ՀՀ Հիդրոօդերևութաբանության և մոնիթորինգի կենտրոն։</p>
   </div>
 </footer>
 
