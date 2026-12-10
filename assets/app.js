@@ -220,9 +220,8 @@ main().catch((err) => {
 (function initLightbox() {
   const box = document.getElementById("lightbox");
   if (!box) return;
-  const shots = [...document.querySelectorAll(".shot")];
   const img = box.querySelector("img");
-  let at = 0;
+  let shots = [], at = 0;
   const show = (i) => {
     at = (i + shots.length) % shots.length;
     const src = shots[at].querySelector("img");
@@ -231,7 +230,11 @@ main().catch((err) => {
   };
   const open = (i) => { show(i); box.hidden = false; document.body.style.overflow = "hidden"; };
   const close = () => { box.hidden = true; document.body.style.overflow = ""; };
-  shots.forEach((b, i) => b.addEventListener("click", () => open(i)));
+  // each gallery gets its own set of pictures for the arrows
+  document.querySelectorAll(".gallery").forEach((g) => {
+    const set = [...g.querySelectorAll(".shot")];
+    set.forEach((b, i) => b.addEventListener("click", () => { shots = set; open(i); }));
+  });
   box.querySelector(".lb-prev").addEventListener("click", (e) => { e.stopPropagation(); show(at - 1); });
   box.querySelector(".lb-next").addEventListener("click", (e) => { e.stopPropagation(); show(at + 1); });
   box.querySelector(".lb-close").addEventListener("click", close);

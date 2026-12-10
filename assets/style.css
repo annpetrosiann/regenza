@@ -239,3 +239,46 @@ select { font: inherit; padding: 8px 10px; border: 1px solid var(--line); border
 .lb-close { top: 14px; right: 14px; width: 44px; height: 44px; border-radius: 50%; font-size: 1.7rem; line-height: 1; }
 .lb-count { position: absolute; bottom: 14px; left: 50%; transform: translateX(-50%); color: #cfd4d1; font-size: .9rem; }
 @media (max-width: 600px) { .lightbox { padding: 64px 12px; } .lightbox img { max-width: calc(100vw - 24px); max-height: calc(100vh - 150px); } .lb-prev, .lb-next { top: auto; bottom: 8px; transform: none; } }
+
+/* ---------- eco points block ---------- */
+.value { background: linear-gradient(120deg, var(--g900), var(--g700)); color: #fff; border-radius: var(--radius); padding: 26px 28px; margin: 8px 0 16px; }
+.value h3 { color: #fff; font-size: clamp(1.4rem, 2.6vw, 1.9rem); margin: 0 0 6px; }
+.value p { margin: 0; color: #dcefe4; font-size: 1.05rem; }
+.offers { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.offer { border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; background: var(--g50); }
+.offer h3 { font-size: 1.2rem; margin: 14px 0 6px; }
+.offer p { margin: 0; color: #33443b; }
+.eq { display: flex; align-items: center; gap: 16px; height: 110px; }
+.eq-caps { height: 56px; width: auto; }
+.eq-bottle { height: 96px; width: auto; }
+.eq-sign { font-size: 2rem; color: var(--g700); }
+.eq-kc { height: 104px; width: 104px; object-fit: contain; border-radius: 12px; background: #fff; border: 1px solid var(--line); }
+.eq-points { display: grid; place-items: center; height: 84px; min-width: 110px; padding: 0 16px; border-radius: 999px; background: var(--amber); color: #1d140c; font-size: 2.2rem; font-weight: 800; }
+@media (max-width: 800px) { .offers { grid-template-columns: 1fr; } }
+
+.kc-grid { grid-template-columns: repeat(10, 1fr); gap: 10px; margin-top: 18px; }
+.shot.kc { aspect-ratio: 1; background: #fff; border-color: var(--line); }
+.shot.kc img { object-fit: contain; padding: 6px; }
+@media (max-width: 900px) { .kc-grid { grid-template-columns: repeat(5, 1fr); } }
+
+.caps-title { font-size: clamp(1.25rem, 2.4vw, 1.6rem); margin: 44px 0 8px; }
+.caps-steps { list-style: none; padding: 0; margin: 8px 0 0; display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; }
+.caps-steps li { position: relative; margin: 0; border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 14px; background: #fff; }
+.caps-steps li:not(:last-child)::after { content: "→"; position: absolute; right: -12px; top: 44px; color: var(--g500); font-weight: 800; }
+.caps-steps svg { display: block; width: 64px; height: 64px; margin-bottom: 8px; }
+.caps-steps .sn { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--g700); color: #fff; font-weight: 800; font-size: .75rem; margin-bottom: 6px; }
+.caps-steps b { display: block; color: var(--g800); line-height: 1.25; margin-bottom: 4px; }
+.caps-steps p { margin: 0; font-size: .86rem; color: #33443b; }
+@media (max-width: 1000px) { .caps-steps { grid-template-columns: repeat(3, 1fr); } .caps-steps li::after { display: none; } }
+@media (max-width: 560px) { .caps-steps { grid-template-columns: 1fr 1fr; } }
+.caps-goal { margin-top: 14px; }
+
+.partners-title { font-size: clamp(1.25rem, 2.4vw, 1.6rem); margin: 40px 0 12px; }
+.partners { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
+.partner { border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 16px; background: #fff; transition: border-color .2s, box-shadow .2s, transform .2s; }
+.partner:hover { border-color: var(--g500); box-shadow: 0 8px 22px rgba(18,53,36,.1); transform: translateY(-2px); }
+.partner .mono { display: inline-grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; color: #fff; font-weight: 800; font-size: .95rem; margin-bottom: 12px; }
+.partner b { display: block; color: var(--g800); font-size: 1.05rem; margin-bottom: 4px; }
+.partner p { margin: 0; font-size: .88rem; color: #33443b; }
+@media (max-width: 1000px) { .partners { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 600px) { .partners { grid-template-columns: 1fr 1fr; } }
