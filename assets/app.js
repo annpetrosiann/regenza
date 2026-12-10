@@ -199,3 +199,19 @@ main().catch((err) => {
   console.error(err);
   document.querySelector(".hero .lead").textContent = "Չհաջողվեց բեռնել տվյալները։ Բացեք էջը վեբ սերվերի միջոցով (օրինակ՝ GitHub Pages)։";
 });
+
+// ---------------- solution: link step cards with the machine diagram ----------------
+(function initSteps() {
+  const svg = document.querySelector(".machine");
+  if (!svg) return;
+  const parts = [...svg.querySelectorAll(".st")], cards = [...document.querySelectorAll(".step[data-step]")];
+  const focus = (n) => {
+    svg.classList.toggle("focus", !!n);
+    parts.forEach((g) => g.classList.toggle("hl", g.dataset.step === n));
+    cards.forEach((c) => c.classList.toggle("hl", c.dataset.step === n));
+  };
+  [...parts, ...cards].forEach((el) => {
+    el.addEventListener("mouseenter", () => focus(el.dataset.step));
+    el.addEventListener("mouseleave", () => focus(null));
+  });
+})();

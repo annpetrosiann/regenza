@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Armenian:wght@400;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/style.css?v=2">
+  <link rel="stylesheet" href="assets/style.css?v=3">
   <script src="https://cdn.plot.ly/plotly-2.35.2.min.js" charset="utf-8"></script>
 </head>
 <body>
@@ -20,6 +20,7 @@
       <a href="#problem">Առկա խնդիր</a>
       <a href="#pollutants">Աղտոտիչներ</a>
       <a href="#dashboard">Տվյալներ</a>
+      <a href="#solution">Մեր լուծումը</a>
     </nav>
   </div>
 </header>
@@ -175,6 +176,128 @@
   </div>
 </section>
 
+<!-- SOLUTION -->
+<section id="solution" class="section">
+  <div class="wrap">
+    <p class="kicker">02 · Մեր լուծումը</p>
+    <h2>Ինչպե՞ս է աշխատում պլաստիկ շշերի հավաքման և վերամշակման համակարգը</h2>
+
+    <div class="sol-intro">
+      <figure class="kiosk"><img src="images/kiosk.jpg" alt="Պլաստիկ շշերի հավաքման սարքը" loading="lazy"></figure>
+      <p class="lead">Մեր համակարգը նախատեսված է պլաստիկ շշերի հավաքման, տեսակավորման և նախնական մշակման համար։ Այն աշխատում է ավտոմատացված մեխանիզմով, որի նպատակն է նվազեցնել պլաստիկ թափոնների քանակը, խնայել ջրային ռեսուրսները և նպաստել շրջակա միջավայրի պաշտպանությանը։</p>
+    </div>
+
+    <div class="card machine-card">
+      <svg class="machine" viewBox="0 0 1060 360" role="img" aria-label="Սարքի ներսում կատարվող 7 փուլերը">
+        <defs>
+          <linearGradient id="flakes" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#95d5b2"/><stop offset="1" stop-color="#40916c"/></linearGradient>
+        </defs>
+
+        <!-- conveyor -->
+        <rect x="40" y="200" width="600" height="18" rx="9" fill="#2b2f2d"/>
+        <g fill="#6b7370"><circle cx="70" cy="209" r="5"/><circle cx="140" cy="209" r="5"/><circle cx="210" cy="209" r="5"/><circle cx="280" cy="209" r="5"/><circle cx="350" cy="209" r="5"/><circle cx="420" cy="209" r="5"/><circle cx="490" cy="209" r="5"/><circle cx="560" cy="209" r="5"/><circle cx="625" cy="209" r="5"/></g>
+
+        <!-- moving bottle -->
+        <g class="bottle"><g transform="translate(0 182)">
+          <rect x="0" y="0" width="40" height="18" rx="6" fill="#bfe3f5" stroke="#5fb0d9" stroke-width="2"/>
+          <rect x="40" y="5" width="9" height="8" fill="#bfe3f5" stroke="#5fb0d9" stroke-width="2"/>
+          <rect x="49" y="3" width="6" height="12" rx="2" fill="#1d5fa8"/>
+          <rect x="12" y="2" width="16" height="14" fill="#8fd0b0" opacity=".8"/>
+        </g></g>
+
+        <!-- 1 intake -->
+        <g class="st" data-step="1">
+          <rect x="45" y="80" width="100" height="96" rx="12" fill="#f4faf6" stroke="#2d6a4f" stroke-width="2"/>
+          <circle cx="95" cy="128" r="26" fill="#123524" stroke="#95d5b2" stroke-width="5"/>
+          <path d="M95 154 L95 196" stroke="#2d6a4f" stroke-width="3" stroke-dasharray="4 4"/>
+          <circle class="num" cx="95" cy="52" r="16"/><text class="n" x="95" y="57">1</text>
+          <text class="lbl" x="95" y="245">Ընդունում</text>
+        </g>
+
+        <!-- 2 dry cleaning -->
+        <g class="st" data-step="2">
+          <g class="brush"><circle cx="200" cy="172" r="20" fill="#e3f4ea" stroke="#2d6a4f" stroke-width="2"/>
+            <path d="M200 152v40M180 172h40M186 158l28 28M214 158l-28 28" stroke="#2d6a4f" stroke-width="2"/></g>
+          <g class="brush b2"><circle cx="248" cy="172" r="20" fill="#e3f4ea" stroke="#2d6a4f" stroke-width="2"/>
+            <path d="M248 152v40M228 172h40M234 158l28 28M262 158l-28 28" stroke="#2d6a4f" stroke-width="2"/></g>
+          <rect x="285" y="118" width="22" height="30" rx="4" fill="#2b2f2d"/>
+          <g class="air" stroke="#5fb0d9" stroke-width="2.5" stroke-linecap="round" fill="none">
+            <path d="M292 152 L282 190"/><path d="M300 152 L298 190"/><path d="M308 150 L314 188"/>
+          </g>
+          <circle class="num" cx="245" cy="100" r="16"/><text class="n" x="245" y="105">2</text>
+          <text class="lbl" x="245" y="245">Չոր մաքրում</text>
+        </g>
+
+        <!-- 3 weighing -->
+        <g class="st" data-step="3">
+          <rect x="330" y="222" width="90" height="40" rx="6" fill="#fff" stroke="#2d6a4f" stroke-width="2"/>
+          <rect x="345" y="230" width="60" height="24" rx="4" fill="#123524"/>
+          <text x="375" y="247" class="scale-txt">25 գ</text>
+          <path d="M335 218 L415 218" stroke="#2d6a4f" stroke-width="3"/>
+          <circle class="num" cx="375" cy="160" r="16"/><text class="n" x="375" y="165">3</text>
+          <text class="lbl" x="375" y="286">Կշռում</text>
+        </g>
+
+        <!-- 4 AI recognition -->
+        <g class="st" data-step="4">
+          <polygon class="cone" points="474,128 498,128 530,198 442,198" fill="#1d5fa8" opacity=".14"/>
+          <rect x="460" y="96" width="52" height="32" rx="7" fill="#2b2f2d"/>
+          <circle cx="486" cy="112" r="9" fill="#1d5fa8" stroke="#bfe3f5" stroke-width="2"/>
+          <rect x="518" y="98" width="30" height="20" rx="5" fill="#d99a1e"/><text x="533" y="112" class="ai">AI</text>
+          <circle class="num" cx="486" cy="68" r="16"/><text class="n" x="486" y="73">4</text>
+          <text class="lbl" x="486" y="286">AI ճանաչում</text>
+        </g>
+
+        <!-- 5 sorting -->
+        <g class="st" data-step="5">
+          <path d="M640 205 L720 120" stroke="#2b2f2d" stroke-width="14" stroke-linecap="round"/>
+          <path d="M640 212 L720 292" stroke="#2b2f2d" stroke-width="14" stroke-linecap="round"/>
+          <line class="flap" x1="628" y1="208" x2="660" y2="180" stroke="#d99a1e" stroke-width="6" stroke-linecap="round"/>
+          <circle cx="628" cy="208" r="6" fill="#d99a1e"/>
+          <circle class="num" cx="600" cy="150" r="16"/><text class="n" x="600" y="155">5</text>
+          <text class="lbl" x="600" y="245">Տեսակավորում</text>
+        </g>
+
+        <!-- 6 shredding -->
+        <g class="st" data-step="6">
+          <rect x="730" y="78" width="96" height="78" rx="10" fill="#e3f4ea" stroke="#2d6a4f" stroke-width="2"/>
+          <path class="teeth" d="M742 128 l10 -14 l10 14 l10 -14 l10 14 l10 -14 l10 14 l10 -14 l10 14" stroke="#2d6a4f" stroke-width="3" fill="none"/>
+          <text x="778" y="100" class="tag-txt">PET</text>
+          <rect x="730" y="256" width="96" height="78" rx="10" fill="#f6f4f2" stroke="#6b7370" stroke-width="2"/>
+          <path class="teeth" d="M742 306 l10 -14 l10 14 l10 -14 l10 14 l10 -14 l10 14 l10 -14 l10 14" stroke="#6b7370" stroke-width="3" fill="none"/>
+          <text x="778" y="278" class="tag-txt grey">Այլ պլաստիկ</text>
+          <circle class="num" cx="778" cy="206" r="16"/><text class="n" x="778" y="211">6</text>
+          <text class="lbl" x="778" y="238">Մանրացում</text>
+        </g>
+
+        <!-- 7 collection -->
+        <g class="st" data-step="7">
+          <path d="M832 117 L888 117" stroke="#2d6a4f" stroke-width="3"/>
+          <path d="M832 295 L888 295" stroke="#6b7370" stroke-width="3"/>
+          <path d="M880 109 l10 8 l-10 8 M880 287 l10 8 l-10 8" stroke="#2d6a4f" stroke-width="3" fill="none"/>
+          <path d="M900 82 L1010 82 L1000 160 L910 160 Z" fill="#fff" stroke="#2d6a4f" stroke-width="2"/>
+          <path class="fill" d="M906 120 L1004 120 L1000 160 L910 160 Z" fill="url(#flakes)"/>
+          <path d="M900 258 L1010 258 L1000 336 L910 336 Z" fill="#fff" stroke="#6b7370" stroke-width="2"/>
+          <path class="fill" d="M905 300 L1005 300 L1000 336 L910 336 Z" fill="#b9c2be"/>
+          <circle class="num" cx="955" cy="206" r="16"/><text class="n" x="955" y="211">7</text>
+          <text class="lbl" x="955" y="238">Հավաքում</text>
+        </g>
+      </svg>
+    </div>
+
+    <div class="steps">
+      <div class="step" data-step="1"><span class="sn">1</span><h3>Շշի ընդունում և տեղափոխում</h3><p>Երբ քաղաքացին հանձնում է պլաստիկ շիշը, այն հայտնվում է սարքի փոխակրիչ գոտու վրա, որը շիշը տեղափոխում է մշակման հաջորդ փուլեր։</p></div>
+      <div class="step" data-step="2"><span class="sn">2</span><h3>Չոր մաքրում</h3><p>Շիշը մաքրվում է հատուկ խոզանակների և օդի հոսքի միջոցով՝ առանց ջրի օգտագործման։ Այս եղանակը թույլ է տալիս նվազեցնել ջրի սպառումը և կեղտաջրերի առաջացումը։</p></div>
+      <div class="step" data-step="3"><span class="sn">3</span><h3>Կշռում</h3><p>Մաքրման փուլից հետո շիշը կշռվում է։ Համակարգը գրանցում է դրա զանգվածը՝ հավաքված պլաստիկի քանակը հաշվարկելու և վիճակագրություն կազմելու նպատակով։</p></div>
+      <div class="step" data-step="4"><span class="sn">4</span><h3>Արհեստական բանականությամբ ճանաչում</h3><p>Հատուկ տեսախցիկի և արհեստական բանականության միջոցով համակարգը ճանաչում է շշի պլաստիկի տեսակը։ Սա հնարավորություն է տալիս ճիշտ որոշել դրա հետագա մշակման ուղղությունը։</p></div>
+      <div class="step" data-step="5"><span class="sn">5</span><h3>Ավտոմատ տեսակավորում</h3><p>Ճանաչումից հետո համակարգը շիշն ուղղում է համապատասխան տեսակավորման ուղի։ Այսպիսով՝ տարբեր տեսակի պլաստիկները առանձնացվում են միմյանցից։</p></div>
+      <div class="step" data-step="6"><span class="sn">6</span><h3>Մանրացում</h3><p>Տեսակավորված պլաստիկը տեղափոխվում է համապատասխան մանրացնող սարք, որտեղ այն մանրացվում է՝ հետագա վերամշակումը հեշտացնելու համար։</p></div>
+      <div class="step" data-step="7"><span class="sn">7</span><h3>Հավաքում և տեղափոխում</h3><p>Մանրացված պլաստիկը հավաքվում է հատուկ տարաների մեջ։ Երբ տարաները լցվում են, աշխատակիցները դատարկում են դրանք և կազմակերպում նյութի տեղափոխումը հետագա վերամշակման համար։</p></div>
+      <div class="step goal"><h3>Մեր նպատակը</h3><p>Ստեղծել խելացի և արդյունավետ համակարգ, որը ոչ միայն հավաքում և տեսակավորում է պլաստիկ թափոնները, այլև օգնում է նվազեցնել դրանց բացասական ազդեցությունը շրջակա միջավայրի և կլիմայի վրա։</p></div>
+    </div>
+  </div>
+</section>
+
 <footer class="footer">
   <div class="wrap">
     <p><b>Regenza</b> · Green Innovation Hackathon 2026 · Թիմի անդամներ՝ Անահիտ Բարեղամյան, Արեն Վարդանյան · Մենթոր՝ Անահիտ Պետրոսյան</p>
@@ -182,6 +305,6 @@
   </div>
 </footer>
 
-<script src="assets/app.js?v=2"></script>
+<script src="assets/app.js?v=3"></script>
 </body>
 </html>
