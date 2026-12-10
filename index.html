@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Armenian:wght@400;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/style.css?v=3">
+  <link rel="stylesheet" href="assets/style.css?v=6">
   <script src="https://cdn.plot.ly/plotly-2.35.2.min.js" charset="utf-8"></script>
 </head>
 <body>
@@ -21,6 +21,7 @@
       <a href="#pollutants">Աղտոտիչներ</a>
       <a href="#dashboard">Տվյալներ</a>
       <a href="#solution">Մեր լուծումը</a>
+      <a href="#equipment">Սարքավորումներ</a>
     </nav>
   </div>
 </header>
@@ -298,6 +299,28 @@
   </div>
 </section>
 
+<!-- EQUIPMENT -->
+<section id="equipment" class="section dark equip">
+  <div class="wrap">
+    <p class="kicker">03</p>
+    <h2>Սարքավորումներ</h2>
+    <div class="gallery">
+      <button class="shot big" data-i="0"><img src="images/device-solar.jpg" alt="Սարքավորումը արևային վահանակներով" loading="lazy"></button>
+      <button class="shot" data-i="1"><img src="images/device-top.jpg" alt="Սարքավորման վերևից տեսք" loading="lazy"></button>
+      <button class="shot" data-i="2"><img src="images/device-inside.jpg" alt="Սարքավորման ներսի տեսք" loading="lazy"></button>
+      <button class="shot" data-i="3"><img src="images/device-3d.jpg" alt="Սարքավորման եռաչափ մոդել" loading="lazy"></button>
+      <button class="shot" data-i="4"><img src="images/device-front.jpg" alt="Սարքավորման մոդելի առջևի տեսք" loading="lazy"></button>
+    </div>
+  </div>
+</section>
+<div class="lightbox" id="lightbox" hidden>
+  <button class="lb-close" aria-label="Փակել">×</button>
+  <button class="lb-prev" aria-label="Նախորդը">‹</button>
+  <img alt="">
+  <button class="lb-next" aria-label="Հաջորդը">›</button>
+  <span class="lb-count"></span>
+</div>
+
 <footer class="footer">
   <div class="wrap">
     <p><b>Regenza</b> · Green Innovation Hackathon 2026 · Թիմի անդամներ՝ Անահիտ Բարեղամյան, Արեն Վարդանյան · Մենթոր՝ Անահիտ Պետրոսյան</p>
@@ -305,6 +328,6 @@
   </div>
 </footer>
 
-<script src="assets/app.js?v=3"></script>
+<script src="assets/app.js?v=5"></script>
 </body>
 </html>

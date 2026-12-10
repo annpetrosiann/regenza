@@ -215,3 +215,31 @@ main().catch((err) => {
     el.addEventListener("mouseleave", () => focus(null));
   });
 })();
+
+// ---------------- equipment: click a picture to open the viewer ----------------
+(function initLightbox() {
+  const box = document.getElementById("lightbox");
+  if (!box) return;
+  const shots = [...document.querySelectorAll(".shot")];
+  const img = box.querySelector("img");
+  let at = 0;
+  const show = (i) => {
+    at = (i + shots.length) % shots.length;
+    const src = shots[at].querySelector("img");
+    img.src = src.src; img.alt = src.alt;
+    box.querySelector(".lb-count").textContent = `${at + 1} / ${shots.length}`;
+  };
+  const open = (i) => { show(i); box.hidden = false; document.body.style.overflow = "hidden"; };
+  const close = () => { box.hidden = true; document.body.style.overflow = ""; };
+  shots.forEach((b, i) => b.addEventListener("click", () => open(i)));
+  box.querySelector(".lb-prev").addEventListener("click", (e) => { e.stopPropagation(); show(at - 1); });
+  box.querySelector(".lb-next").addEventListener("click", (e) => { e.stopPropagation(); show(at + 1); });
+  box.querySelector(".lb-close").addEventListener("click", close);
+  box.addEventListener("click", (e) => { if (e.target === box) close(); });
+  document.addEventListener("keydown", (e) => {
+    if (box.hidden) return;
+    if (e.key === "Escape") close();
+    if (e.key === "ArrowLeft") show(at - 1);
+    if (e.key === "ArrowRight") show(at + 1);
+  });
+})();
