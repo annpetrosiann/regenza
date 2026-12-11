@@ -187,7 +187,7 @@ function update() {
 // ---------------- start ----------------
 async function main() {
   const [st, sy, cm] = await Promise.all(["stations", "station_year", "city_month"]
-    .map((n) => fetch(`data/${n}.json`).then((r) => r.json())));
+    .map((n) => fetch(`data/${n}.json?v=2`).then((r) => r.json())));
   stations = new Map(toObjects(st).map((s) => [s.station, s]));
   stationYear = toObjects(sy).map((r) => ({ ...r, method: stations.get(r.station).method, city: stations.get(r.station).city }));
   cityMonth = toObjects(cm);
@@ -303,4 +303,20 @@ main().catch((err) => {
   });
   slider.value = toV(50);
   render(50);
+})();
+
+// ---------------- business: payback timeline (cost recovered by month 6-7) ----------------
+(function initPayback() {
+  const box = document.getElementById("months");
+  if (!box) return;
+  box.innerHTML = Array.from({ length: 12 }, (_, i) =>
+    `<i class="${i < 5 ? "rec" : i < 7 ? "even" : "paid"}" title="${i + 1}"></i>`).join("");
+  // fill month by month when it scrolls into view
+  const cells = [...box.children];
+  cells.forEach((c) => (c.style.opacity = 0.25));
+  const run = () => cells.forEach((c, i) => setTimeout(() => (c.style.transition = "opacity .3s", c.style.opacity = 1), i * 120));
+  if ("IntersectionObserver" in window) {
+    const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { run(); io.disconnect(); } }, { threshold: 0.5 });
+    io.observe(box);
+  } else run();
 })();

@@ -25,6 +25,7 @@ Regenza links recycling with real air-quality data in Armenia. It shows six year
 Cleaning, done by `scripts/build_data.py`:
 - Converted the 2023 active-sampling values from mg/m³ to µg/m³.
 - Removed values above 10× a station's median as entry errors (about 0.1%).
+- Fixed a wrong coordinate in the source file: point Vanadzor-PS23 has its latitude equal to its longitude (44.516, which is in Russia). Its latitude is estimated from the two nearest Vanadzor points (≈40.802). Its measurements are unchanged.
 - Averaged by point and year, and by city and month.
 
 ## Run it

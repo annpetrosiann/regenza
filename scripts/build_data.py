@@ -27,6 +27,7 @@ CITY_EN = {
 }
 COLUMNS = ["city_hy", "station_hy", "pollutant", "start", "end", "lon", "lat", "value"]
 OUTLIER_FACTOR = 10  # a value above 10x its station's median is treated as an entry error
+ARMENIA_LAT = (38.8, 41.4)  # a point outside this latitude range has a wrong coordinate
 
 
 def load_sheet(df: pd.DataFrame, method: str) -> pd.DataFrame:
@@ -67,6 +68,25 @@ def table(df: pd.DataFrame) -> dict:
     return {"columns": list(df.columns), "rows": df.values.tolist()}
 
 
+def fix_coordinates(stations: pd.DataFrame) -> tuple[pd.DataFrame, list]:
+    """Some points have a latitude outside Armenia (e.g. Vanadzor-PS23: latitude = longitude, 44.516).
+
+    The true latitude is not in the file, so it is estimated as the mean latitude of the two
+    points of the same city with the closest longitude.
+    """
+    fixes = []
+    ok = stations["lat"].between(*ARMENIA_LAT)
+    for i in stations.index[~ok]:
+        row = stations.loc[i]
+        same = stations[ok & (stations["city"] == row["city"])]
+        near = same.iloc[(same["lon"] - row["lon"]).abs().argsort()[:2]]
+        new = round(float(near["lat"].mean()), 5)
+        fixes.append({"station": row["station"], "wrong_lat": float(row["lat"]), "estimated_lat": new,
+                      "from": list(near["station"])})
+        stations.loc[i, "lat"] = new
+    return stations, fixes
+
+
 def main() -> None:
     meta = {"source": "Hydrometeorology and Monitoring Center, air monitoring (hackathon dataset)",
             "outlier_factor": OUTLIER_FACTOR, "methods": {}}
@@ -94,6 +114,8 @@ def main() -> None:
                      pollutants=("pollutant", lambda s: " ".join(sorted(s.unique()))))
                 .reset_index())
     stations[["lat", "lon"]] = stations[["lat", "lon"]].round(5)
+    stations, meta["coordinate_fixes"] = fix_coordinates(stations)
+    print("coordinate fixes:", meta["coordinate_fixes"])
 
     data["year"] = data["start"].dt.year
     station_year = (data.groupby(["station", "pollutant", "year"])["value"]
