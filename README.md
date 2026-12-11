@@ -37,9 +37,10 @@ python3 -m http.server 8000
 # open http://localhost:8000
 ```
 
-To rebuild the data from the original Excel file:
+The original measurements are in `data/Air Monitoring.xlsx` (passive and active sampling sheets).
+To rebuild the JSON files from it:
 
 ```
 pip install pandas openpyxl
-python scripts/build_data.py "path/to/Air Monitoring.xlsx"
+python scripts/build_data.py
 ```

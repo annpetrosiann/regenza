@@ -2,7 +2,8 @@
 
 Usage (from the repo root):
     pip install pandas openpyxl
-    python scripts/build_data.py "path/to/Air Monitoring.xlsx"
+    python scripts/build_data.py                      # uses data/Air Monitoring.xlsx
+    python scripts/build_data.py "path/to/other.xlsx"
 
 Writes to data/:
     stations.json      one entry per monitoring point
@@ -17,7 +18,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-SRC = Path(sys.argv[1]) if len(sys.argv) > 1 else Path("Air Monitoring.xlsx")
+SRC = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).resolve().parent.parent / "data" / "Air Monitoring.xlsx"
 OUT = Path(__file__).resolve().parent.parent / "data"
 
 CITY_EN = {
