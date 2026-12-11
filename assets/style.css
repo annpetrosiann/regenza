@@ -389,12 +389,12 @@ select { font: inherit; padding: 8px 10px; border: 1px solid var(--line); border
 
 /* locations: where the devices will stand */
 .loc-dist { display: flex; gap: 10px; margin: 8px 0 16px; }
-.loc-grp { flex: calc(var(--n) + 4) 1 0; min-width: 132px; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px 12px; cursor: pointer; text-align: left; font: inherit; color: inherit; transition: border-color .2s, box-shadow .2s, opacity .25s, transform .2s; }
+.loc-grp { flex: calc(var(--n) + 4) 1 0; min-width: max-content; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px 12px; cursor: pointer; text-align: left; font: inherit; color: inherit; transition: border-color .2s, box-shadow .2s, opacity .25s, transform .2s; }
 .loc-grp:hover, .loc-grp.hl { border-color: var(--c); transform: translateY(-2px); box-shadow: 0 6px 16px rgba(18,53,36,.08); }
 .loc-grp.on { border-color: var(--c); box-shadow: inset 0 0 0 1.5px var(--c); }
 .loc-dist.picked .loc-grp:not(.on) { opacity: .45; }
 .loc-grp .t { display: flex; justify-content: space-between; align-items: baseline; gap: 6px; margin-bottom: 8px; }
-.loc-grp .t b { font-size: .92rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.loc-grp .t b { font-size: .92rem; white-space: nowrap; }
 .loc-grp .t span { font-weight: 800; font-size: 1.3rem; line-height: 1; color: var(--c); }
 .loc-grp .devs { display: flex; flex-wrap: wrap; gap: 4px; color: var(--c); }
 .loc-grp .devs svg { width: 14px; height: 22px; transform: scale(0); transform-origin: 50% 100%; transition: transform .4s cubic-bezier(.3, 1.6, .5, 1) var(--d); }
@@ -409,7 +409,7 @@ select { font: inherit; padding: 8px 10px; border: 1px solid var(--line); border
 .loc-all b, .loc-city b { flex: 1; font-size: .95rem; }
 .loc-all .n, .loc-city .n { font-size: .8rem; color: var(--muted); white-space: nowrap; }
 .loc-city .dot { flex: none; width: 12px; height: 12px; border-radius: 50%; background: var(--c); box-shadow: 0 0 0 3px color-mix(in srgb, var(--c) 22%, transparent); }
-.loc-all .dot { flex: none; width: 12px; height: 12px; border-radius: 50%; background: conic-gradient(#2d6a4f 0 36%, #1d5fa8 0 54%, #3a9bb0 0 72%, #d08a0c 0 90%, #7b4fa0 0); }
+.loc-all .dot { flex: none; width: 12px; height: 12px; border-radius: 50%; background: conic-gradient(#2d6a4f 0 40%, #1d5fa8 0 60%, #3a9bb0 0 76%, #d08a0c 0 92%, #7b4fa0 0); }
 .loc-streets { list-style: none; margin: 2px 0 8px; padding: 0 0 0 10px; display: none; }
 .loc-city.on + .loc-streets { display: block; }
 .loc-streets li { display: flex; align-items: flex-start; gap: 10px; margin: 0; padding: 7px 8px; border-radius: 8px; cursor: pointer; font-size: .88rem; line-height: 1.35; transition: background .15s; animation: loc-in .35s both; animation-delay: calc(var(--k) * 35ms); }

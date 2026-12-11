@@ -513,7 +513,7 @@ main().catch((err) => {
     back.addEventListener("click", () => pick(null));
   }
 
-  fetch("data/locations.json?v=1").then((r) => r.json()).then((d) => {
+  fetch("data/locations.json?v=2").then((r) => r.json()).then((d) => {
     locs = d.locations.map((l, idx) => ({ ...l, idx }));
     cities = Object.keys(COLOR).map((name) => {
       const items = locs.filter((l) => l.city === name);
