@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Armenian:wght@400;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/style.css?v=10">
+  <link rel="stylesheet" href="assets/style.css?v=12">
   <script src="https://cdn.plot.ly/plotly-2.35.2.min.js" charset="utf-8"></script>
 </head>
 <body>
@@ -25,6 +25,7 @@
       <a href="#eco">Էկո միավորներ</a>
       <a href="#business">Բիզնես մոդել</a>
       <a href="#impact">Ազդեցություն</a>
+      <a href="#locations">Հասցեներ</a>
     </nav>
   </div>
 </header>
@@ -506,6 +507,27 @@
   </div>
 </section>
 
+<!-- LOCATIONS -->
+<section id="locations" class="section">
+  <div class="wrap">
+    <p class="kicker">07</p>
+    <h2>Որտե՞ղ կտեղադրվեն PlastIQ սարքերը</h2>
+    <p class="lead">28 սարք՝ 5 քաղաքի 28 փողոցում։ Ընտրեք քաղաքը կամ փողոցը՝ այն քարտեզի վրա տեսնելու համար։</p>
+
+    <div class="loc-dist" id="loc-dist" aria-label="Սարքերի բաշխումն ըստ քաղաքների"></div>
+
+    <div class="loc-card">
+      <aside class="loc-side" id="loc-side"></aside>
+      <div class="loc-map-wrap">
+        <div id="loc-map" class="loc-map"></div>
+        <div class="loc-chip" id="loc-chip"></div>
+        <button class="loc-back" id="loc-back" type="button" hidden>Ամբողջ Հայաստանը</button>
+      </div>
+    </div>
+    <p class="loc-note">Փողոցների գծերը՝ OpenStreetMap։</p>
+  </div>
+</section>
+
 <footer class="footer">
   <div class="wrap">
     <p><b>Regenza</b> · Green Innovation Hackathon 2026 · Թիմի անդամներ՝ Անահիտ Բարեղամյան, Արեն Վարդանյան · Մենթոր՝ Անահիտ Պետրոսյան</p>
@@ -513,6 +535,6 @@
   </div>
 </footer>
 
-<script src="assets/app.js?v=9"></script>
+<script src="assets/app.js?v=15"></script>
 </body>
 </html>

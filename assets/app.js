@@ -305,18 +305,224 @@ main().catch((err) => {
   render(50);
 })();
 
-// ---------------- business: payback timeline (cost recovered by month 6-7) ----------------
-(function initPayback() {
-  const box = document.getElementById("months");
-  if (!box) return;
-  box.innerHTML = Array.from({ length: 12 }, (_, i) =>
-    `<i class="${i < 5 ? "rec" : i < 7 ? "even" : "paid"}" title="${i + 1}"></i>`).join("");
-  // fill month by month when it scrolls into view
-  const cells = [...box.children];
-  cells.forEach((c) => (c.style.opacity = 0.25));
-  const run = () => cells.forEach((c, i) => setTimeout(() => (c.style.transition = "opacity .3s", c.style.opacity = 1), i * 120));
-  if ("IntersectionObserver" in window) {
-    const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { run(); io.disconnect(); } }, { threshold: 0.5 });
-    io.observe(box);
-  } else run();
+// ---------------- locations: where the PlastIQ devices will stand (street lines from OpenStreetMap) ----------------
+(function initLocations() {
+  const mapEl = document.getElementById("loc-map");
+  if (!mapEl) return;
+  const side = document.getElementById("loc-side"), dist = document.getElementById("loc-dist");
+  const chip = document.getElementById("loc-chip"), back = document.getElementById("loc-back");
+  const COLOR = { "Երևան": "#2d6a4f", "Գյումրի": "#1d5fa8", "Վանաձոր": "#3a9bb0", "Կապան": "#d08a0c", "Չարենցավան": "#7b4fa0" };
+  const ARMENIA = [[43.6, 38.8], [46.8, 41.1]];
+  const overlay = document.createElement("div");
+  overlay.className = "loc-overlay";
+  mapEl.parentElement.appendChild(overlay);
+
+  const hexA = (h, a) => `rgba(${parseInt(h.slice(1, 3), 16)},${parseInt(h.slice(3, 5), 16)},${parseInt(h.slice(5, 7), 16)},${a})`;
+  const boundsOf = (pts) => {
+    const la = pts.map((p) => p[0]), lo = pts.map((p) => p[1]);
+    return [[Math.min(...lo), Math.min(...la)], [Math.max(...lo), Math.max(...la)]];
+  };
+  const device = (ms) => `<svg viewBox="0 0 14 22" style="--d:${ms}ms" aria-hidden="true"><rect x="1" y="1" width="12" height="20" rx="3" fill="currentColor"/>` +
+    `<rect x="3" y="3.5" width="8" height="6" rx="1.2" fill="#fff" opacity=".85"/><rect x="4.5" y="13" width="5" height="1.6" rx=".8" fill="#fff" opacity=".7"/></svg>`;
+  const bubble = (c) => 12 + 9 * Math.sqrt(c.items.length);
+  const gl = () => mapEl._fullLayout && mapEl._fullLayout.map && mapEl._fullLayout.map._subplot && mapEl._fullLayout.map._subplot.map;
+
+  let locs = [], cities = [], city = null, focus = null, hover = null, bound = false;
+  const cur = () => cities.find((c) => c.name === city);
+
+  function fly(b, padding, maxZoom, duration = 1100) {
+    const m = gl();
+    if (m) return m.fitBounds(b, maxZoom ? { padding, maxZoom, duration } : { padding, duration });
+    Plotly.relayout(mapEl, { "map.center": { lon: (b[0][0] + b[1][0]) / 2, lat: (b[0][1] + b[1][1]) / 2 }, "map.zoom": maxZoom ? 13 : 7 });
+  }
+
+  // ---- map traces ----
+  function overviewTraces() {
+    const lat = cities.map((c) => c.lat), lon = cities.map((c) => c.lon);
+    return [
+      { type: "scattermap", lat, lon, mode: "markers", hoverinfo: "skip",
+        marker: { size: cities.map((c) => bubble(c) + 18), color: cities.map((c) => c.color), opacity: 0.18 } },
+      { type: "scattermap", lat, lon, mode: "markers+text", text: cities.map((c) => String(c.items.length)), textposition: "middle center",
+        textfont: { color: "#fff", size: 14, family: "Open Sans Bold" }, customdata: cities.map((c) => c.name),
+        hovertext: cities.map((c) => `<b>${c.name}</b><br>${c.items.length} սարք`), hovertemplate: "%{hovertext}<extra></extra>",
+        marker: { size: cities.map(bubble), color: cities.map((c) => c.color) } },
+    ];
+  }
+  function cityTraces(c) {
+    const P = c.placed, lat = P.map((l) => l.lat), lon = P.map((l) => l.lon);
+    return [
+      ...P.map((l) => ({ type: "scattermap", mode: "lines", hoverinfo: "skip",
+        lat: l.lines.flatMap((s) => [...s.map((p) => p[0]), null]), lon: l.lines.flatMap((s) => [...s.map((p) => p[1]), null]),
+        line: { color: hexA(c.color, 0.55), width: 5 } })),
+      { type: "scattermap", lat, lon, mode: "markers", hoverinfo: "skip", marker: { size: 27, color: "#fff" } },
+      { type: "scattermap", lat, lon, mode: "markers+text", text: P.map((l) => String(l.k)), textposition: "middle center",
+        textfont: { color: "#fff", size: 11, family: "Open Sans Bold" }, customdata: P.map((l) => l.idx),
+        hovertext: P.map((l) => `<b>${l.street}</b><br>${c.name} · սարք ${l.k}`), hovertemplate: "%{hovertext}<extra></extra>",
+        marker: { size: 21, color: c.color } },
+    ];
+  }
+  function render() {
+    const m = gl(), c = cur();
+    const view = m ? { center: { lon: m.getCenter().lng, lat: m.getCenter().lat }, zoom: m.getZoom() } : { center: { lat: 40.1, lon: 45.1 }, zoom: 6.9 };
+    return Plotly.react(mapEl, c ? cityTraces(c) : overviewTraces(), {
+      ...baseLayout, margin: { l: 0, r: 0, t: 0, b: 0 }, showlegend: false,
+      hoverlabel: { bgcolor: "#fff", bordercolor: c ? c.color : "#2d6a4f", font: { family: "Noto Sans Armenian, sans-serif", size: 13, color: "#1d2b24" } },
+      map: { style: "carto-positron", ...view },
+    }, plotConfig).then(() => { bindMap(); return paint(); });
+  }
+
+  // ---- highlight the active street on the map, in the list and with labels ----
+  // Plotly redraws reset the map to its stored view, so store the live view first; wait while the map is flying
+  let waiting = false;
+  function keepView() {
+    const m = gl();
+    if (!m || !mapEl.layout || !mapEl.layout.map) return;
+    const v = m.getCenter();
+    mapEl.layout.map.center = { lon: v.lng, lat: v.lat };
+    mapEl.layout.map.zoom = m.getZoom();
+  }
+  function paintMap() {
+    const c = cur(), m = gl(), any = hover != null || focus != null, on = (l) => l.idx === hover || l.idx === focus;
+    if (!c || !mapEl.data || mapEl.data.length !== c.placed.length + 2) return Promise.resolve();
+    if (m && m.isMoving()) {
+      if (!waiting) { waiting = true; m.once("moveend", () => { waiting = false; paintMap(); }); }
+      return Promise.resolve();
+    }
+    keepView();
+    const P = c.placed, n = P.length;
+    return Plotly.restyle(mapEl, {
+      "line.color": P.map((l) => hexA(c.color, !any ? 0.55 : on(l) ? 1 : 0.18)),
+      "line.width": P.map((l) => (on(l) ? 9 : 5)),
+    }, P.map((_, i) => i)).then(() =>
+      Plotly.restyle(mapEl, { "marker.size": [P.map((l) => (on(l) ? 35 : 27)), P.map((l) => (on(l) ? 28 : 21))] }, [n, n + 1]));
+  }
+  function paint() {
+    const c = cur(), active = [...new Set([focus, hover])].filter((i) => i != null);
+    const done = paintMap();
+    side.querySelectorAll("li[data-i]").forEach((li) => {
+      li.classList.toggle("on", +li.dataset.i === focus);
+      li.classList.toggle("hl", +li.dataset.i === hover);
+    });
+    const l = focus != null ? locs[focus] : null;
+    chip.style.setProperty("--c", c ? c.color : "#2d6a4f");
+    chip.innerHTML = !c ? `Ամբողջ Հայաստանը <span>· ${locs.length} սարք · ${cities.length} քաղաք</span>`
+      : l ? `<i></i>${l.street} <span>· ${c.name}</span>` : `<i></i>${c.name} <span>· ${c.items.length} սարք</span>`;
+    // labels drawn as HTML on top of the map (the map itself has no Armenian font)
+    let html = "";
+    if (!c) {
+      html = cities.map((ci) => {
+        const r = bubble(ci) / 2, right = ci.name === "Չարենցավան";
+        return `<div class="loc-label city" data-ll="${ci.lat},${ci.lon}" data-off="${right ? `translate(${r + 14}px, -50%)` : `translate(-50%, ${r + 12}px)`}">${ci.name}</div>`;
+      }).join("");
+    } else {
+      html = active.map((i) => locs[i]).map((s) =>
+        `<div class="loc-pin" data-ll="${s.lat},${s.lon}" data-off="" style="--c:${c.color}"><i class="loc-pulse"></i></div>` +
+        `<div class="loc-label street" data-ll="${s.lat},${s.lon}" data-off="translate(-50%, calc(-100% - 24px))" style="--c:${c.color}">${s.street}</div>`).join("");
+    }
+    overlay.innerHTML = html;
+    place();
+    return done;
+  }
+  function place() {
+    const m = gl();
+    if (!m) return;
+    overlay.querySelectorAll("[data-ll]").forEach((el) => {
+      const [lat, lon] = el.dataset.ll.split(",").map(Number), p = m.project([lon, lat]);
+      el.style.transform = `translate(${p.x}px, ${p.y}px) ${el.dataset.off}`;
+    });
+  }
+  const hooked = new WeakSet();
+  function bindMap() {
+    const m = gl();
+    if (m && !hooked.has(m)) { hooked.add(m); m.on("move", place); m.on("moveend", keepView); }
+    if (bound) return;
+    bound = true;
+    mapEl.on("plotly_hover", (e) => {
+      const p = e.points && e.points[0];
+      if (!p) return;
+      if (typeof p.customdata === "number") setHover(p.customdata);
+      else if (typeof p.customdata === "string") markCity(p.customdata);
+    });
+    mapEl.on("plotly_unhover", () => { setHover(null); markCity(null); });
+    mapEl.on("plotly_click", (e) => {
+      const p = e.points && e.points[0];
+      if (!p) return;
+      if (typeof p.customdata === "string") pick(p.customdata);
+      else if (typeof p.customdata === "number") zoomTo(p.customdata);
+    });
+  }
+
+  // ---- actions ----
+  function setHover(i) {
+    if (i === hover) return;
+    hover = i;
+    paint();
+  }
+  function markCity(name) {
+    side.querySelectorAll(".loc-city").forEach((b) => b.classList.toggle("hl", b.dataset.city === name));
+    dist.querySelectorAll(".loc-grp").forEach((b) => b.classList.toggle("hl", b.dataset.city === name));
+  }
+  function pick(name, instant) {
+    city = name; focus = null; hover = null;
+    markCity(null);
+    side.querySelectorAll("[data-city]").forEach((b) => b.classList.toggle("on", (b.dataset.city || null) === city));
+    dist.classList.toggle("picked", !!city);
+    dist.querySelectorAll(".loc-grp").forEach((b) => b.classList.toggle("on", b.dataset.city === city));
+    back.hidden = !city;
+    return render().then(() => {
+      const c = cur();
+      c ? fly(c.bounds, 50, 14.5) : fly(ARMENIA, 30, undefined, instant ? 0 : 1100);
+    });
+  }
+  function zoomTo(i) {
+    const l = locs[i], c = cur();
+    if (!c || l.city !== c.name || l.lat == null) return;
+    focus = focus === i ? null : i;
+    paint().then(() => (focus == null ? fly(c.bounds, 50, 14.5) : fly(boundsOf(l.lines.flat()), 80, 16)));
+  }
+
+  // ---- build the bar of devices per city and the side list ----
+  function build() {
+    let n = 0;
+    dist.innerHTML = cities.map((c) => `<button type="button" class="loc-grp" data-city="${c.name}" style="--c:${c.color};--n:${c.items.length}">` +
+      `<span class="t"><b>${c.name}</b><span>${c.items.length}</span></span><span class="devs">${c.items.map(() => device(n++ * 40)).join("")}</span></button>`).join("");
+    dist.addEventListener("click", (e) => {
+      const b = e.target.closest(".loc-grp");
+      if (b) pick(b.dataset.city === city ? null : b.dataset.city);
+    });
+    if ("IntersectionObserver" in window) {
+      const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { dist.classList.add("in"); io.disconnect(); } }, { threshold: 0.4 });
+      io.observe(dist);
+    } else dist.classList.add("in");
+
+    side.innerHTML = `<button type="button" class="loc-all" data-city=""><span class="dot"></span><b>Ամբողջ Հայաստանը</b><span class="n">${locs.length} սարք</span></button>` +
+      cities.map((c) => `<button type="button" class="loc-city" data-city="${c.name}" style="--c:${c.color}"><span class="dot"></span><b>${c.name}</b><span class="n">${c.items.length} սարք</span></button>` +
+        `<ol class="loc-streets" style="--c:${c.color}">${c.items.map((l, k) => `<li data-i="${l.idx}" style="--k:${k}"${l.lat == null ? ' class="missing"' : ""}>` +
+          `<span class="num">${l.k}</span><span>${l.street}${l.now ? `<small>այժմ՝ ${l.now}</small>` : ""}${l.lat == null ? "<small>դիրքը ճշտվում է</small>" : ""}</span></li>`).join("")}</ol>`).join("");
+    side.addEventListener("click", (e) => {
+      const li = e.target.closest("li[data-i]");
+      if (li) return zoomTo(+li.dataset.i);
+      const b = e.target.closest("[data-city]");
+      if (b) pick(b.dataset.city || null);
+    });
+    side.addEventListener("mouseover", (e) => {
+      const li = e.target.closest("li[data-i]");
+      setHover(li && !li.classList.contains("missing") ? +li.dataset.i : null);
+    });
+    side.addEventListener("mouseleave", () => setHover(null));
+    back.addEventListener("click", () => pick(null));
+  }
+
+  fetch("data/locations.json?v=1").then((r) => r.json()).then((d) => {
+    locs = d.locations.map((l, idx) => ({ ...l, idx }));
+    cities = Object.keys(COLOR).map((name) => {
+      const items = locs.filter((l) => l.city === name);
+      items.forEach((l, k) => (l.k = k + 1));
+      const placed = items.filter((l) => l.lat != null);
+      return { name, color: COLOR[name], items, placed, bounds: boundsOf(placed.flatMap((l) => l.lines.flat())),
+        lat: mean(placed.map((l) => l.lat)), lon: mean(placed.map((l) => l.lon)) };
+    });
+    build();
+    pick(null, true);
+  }).catch((err) => console.error(err));
 })();
