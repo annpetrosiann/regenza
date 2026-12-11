@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Իմ հաշիվը · Regenza</title>
+  <meta name="description" content="Regenza էկո-հաշվի դեմո՝ միավորներ, նվերներ և կախազարդերի հավաքածու։">
+  <link rel="icon" type="image/png" href="images/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Armenian:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css?v=19">
+  <link rel="stylesheet" href="assets/account.css?v=3">
+</head>
+<body class="acct-page">
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="index.html"><img src="images/logo-mark.png" alt="" width="34" height="30"><span>Regenza</span></a>
+    <nav>
+      <a href="index.html#problem">Առկա խնդիր</a>
+      <a href="index.html#pollutants">Աղտոտիչներ</a>
+      <a href="index.html#dashboard">Տվյալներ</a>
+      <a href="index.html#solution">Մեր լուծումը</a>
+      <a href="index.html#equipment">Սարքավորումներ</a>
+      <a href="index.html#eco">Էկո միավորներ</a>
+      <a href="index.html#business">Բիզնես մոդել</a>
+      <a href="index.html#impact">Ազդեցություն</a>
+      <a href="index.html#locations">Հասցեներ</a>
+    </nav>
+    <a class="acct on" href="account.html" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4.2" fill="currentColor"/><path d="M3.8 21c0-4.6 3.7-7.2 8.2-7.2s8.2 2.6 8.2 7.2z" fill="currentColor"/></svg>Իմ հաշիվը</a>
+  </div>
+</header>
+
+<main class="acc">
+  <svg class="acc-leaf l1" viewBox="0 0 100 100" aria-hidden="true"><path d="M8 92C8 40 44 10 96 6 92 60 60 92 8 92Z" fill="currentColor"/><path d="M10 90C40 62 60 40 86 16" stroke="#fff" stroke-width="2" fill="none" opacity=".6"/></svg>
+  <svg class="acc-leaf l2" viewBox="0 0 100 100" aria-hidden="true"><path d="M8 92C8 40 44 10 96 6 92 60 60 92 8 92Z" fill="currentColor"/><path d="M10 90C40 62 60 40 86 16" stroke="#fff" stroke-width="2" fill="none" opacity=".6"/></svg>
+  <svg class="acc-leaf l3" viewBox="0 0 100 100" aria-hidden="true"><path d="M8 92C8 40 44 10 96 6 92 60 60 92 8 92Z" fill="currentColor"/><path d="M10 90C40 62 60 40 86 16" stroke="#fff" stroke-width="2" fill="none" opacity=".6"/></svg>
+
+  <div class="wrap">
+    <div class="acc-head">
+      <div class="acc-user">
+        <span class="acc-avatar"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4.2" fill="currentColor"/><path d="M3.8 21c0-4.6 3.7-7.2 8.2-7.2s8.2 2.6 8.2 7.2z" fill="currentColor"/></svg></span>
+        <div>
+          <h1>Իմ Էկո-Հաշիվը</h1>
+          <p>Անահիտ <span class="demo-tag">ԴԵՄՈ</span></p>
+        </div>
+      </div>
+      <a class="acc-out" href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 4H5a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h5"/><path d="M14 8l4 4-4 4"/><path d="M18 12H9"/></svg>Դուրս գալ</a>
+    </div>
+
+    <div class="acc-demo">
+      <p><b>Փորձեք՝ ինչպես է աշխատում.</b> սեղմեք կոճակները, կարծես PlastIQ սարքին շիշ կամ կափարիչ եք հանձնում։</p>
+      <div class="acc-demo-btns">
+        <button type="button" id="d-bottle"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9.5" y="1.5" width="5" height="3" rx="1" fill="currentColor"/><path d="M10 5h4v2.5c2.6 1.3 3.5 3 3.5 5.2V20a2.5 2.5 0 0 1-2.5 2.5H9A2.5 2.5 0 0 1 6.5 20v-7.3c0-2.2.9-3.9 3.5-5.2z" fill="currentColor" opacity=".85"/></svg>Հանձնել շիշ <small>+10 միավոր</small></button>
+        <button type="button" id="d-cap"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="9" rx="8" ry="3" fill="currentColor"/><path d="M4 9v6c0 1.7 3.6 3 8 3s8-1.3 8-3V9c0 1.7-3.6 3-8 3s-8-1.3-8-3z" fill="currentColor" opacity=".75"/></svg>Հանձնել կափարիչ</button>
+        <button type="button" id="d-reset" class="ghost">Վերսկսել</button>
+      </div>
+    </div>
+
+    <div class="acc-row1">
+      <div class="eco-card">
+        <img src="images/logo-mark.png" alt="" class="eco-mark">
+        <div class="eco-main">
+          <h2>Իմ Էկո-Քարտ</h2>
+          <span class="lvl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20C4 10 10 4 21 3c-.5 10-6.5 17-17 17z" fill="currentColor"/></svg>Կանաչ հերոս</span>
+          <div class="pts"><b id="a-points">70</b><span class="plus" id="a-plus">+10</span></div>
+          <p>էկո-միավոր</p>
+        </div>
+        <div class="eco-qr"><div class="qr" id="a-qr"></div><span>Ձեր QR կոդը</span></div>
+      </div>
+
+      <div class="acc-card gift-prog" id="a-gp">
+        <div class="gp-head">
+          <h3><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="9" width="18" height="4" rx="1" fill="#2d9b5a"/><rect x="4.5" y="13" width="15" height="8" rx="1" fill="#1f7a45"/><rect x="11" y="9" width="2" height="12" fill="#f5c842"/><path d="M12 9C9 4 5.5 6 8 9zM12 9c3-5 6.5-3 4 0z" fill="#f5c842"/></svg>Նվերի առաջընթաց</h3>
+          <b><span id="a-prog-n">70</span> <small>/ 100</small></b>
+        </div>
+        <div class="bar"><i id="a-bar"></i></div>
+        <p id="a-prog-txt">Հավաքեք ևս 30 միավոր՝ ստանալու նոր նվեր։</p>
+        <svg class="gift-box" viewBox="0 0 120 120" aria-hidden="true">
+          <path d="M18 112C4 102 4 84 14 74c12 9 16 26 4 38z" fill="#7ccf8e"/>
+          <path d="M100 20l6-8M108 34l9-3M90 12l-1-9" stroke="#f5c842" stroke-width="4" stroke-linecap="round"/>
+          <rect x="28" y="54" width="68" height="56" rx="6" fill="#3fae5c"/>
+          <rect x="22" y="40" width="80" height="20" rx="5" fill="#5cc277"/>
+          <rect x="56" y="40" width="12" height="70" fill="#f5c842"/>
+          <path d="M62 40C46 16 28 26 40 40zM62 40c16-24 34-14 22 0z" fill="#f5c842" stroke="#e0ad1f" stroke-width="2"/>
+        </svg>
+      </div>
+    </div>
+
+    <div class="acc-stats">
+      <div class="st"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.6-4.5"/><path d="M4 3.5V7h3.5"/><path d="M4 13a8 8 0 0 0 14.6 4.5"/><path d="M20 20.5V17h-3.5"/></svg></span><div><b id="a-bottles">45</b><span>Վերամշակված շիշ</span></div></div>
+      <div class="st"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20C4 10 10 4 21 3c-.5 10-6.5 17-17 17z" fill="currentColor"/><path d="M5 19c4-5 8-9 12-12" stroke="#dcf2e3" stroke-width="1.6" fill="none"/></svg></span><div><b><span id="a-co2">1.35</span> <small>կգ</small></b><span>Կանխված CO₂</span></div></div>
+      <div class="st"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.8-4.9 4.5 1.3 6.5L12 17.1l-5.9 3.2 1.3-6.5-4.9-4.5 6.6-.8z" fill="currentColor"/></svg></span><div><b>12 <small>օր</small></b><span>Ակտիվ օգտատեր</span></div></div>
+    </div>
+
+    <div class="acc-row2">
+      <div class="acc-card coll">
+        <div class="coll-head">
+          <h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12l4 6-10 12L2 9z" fill="#f5c842"/><path d="M2 9h20M9 3l3 18M15 3l-3 18M6 3l3 6M18 3l-3 6" stroke="#e0ad1f" stroke-width="1.1" fill="none"/></svg>Իմ կախազարդերի հավաքածուն</h3>
+          <a href="index.html#eco" class="pill-link">Տեսնել բոլորը →</a>
+        </div>
+        <div class="kc-row" id="a-kc"></div>
+        <div class="caps"><span>Հաջորդ կախազարդը՝</span><span class="cap-dots" id="a-caps"></span><b id="a-caps-n">3 / 5 կափարիչ</b></div>
+      </div>
+
+      <div class="acc-card gifts">
+        <h3><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="9" width="18" height="4" rx="1" fill="#f5c842"/><rect x="4.5" y="13" width="15" height="8" rx="1" fill="#e9b52c"/><rect x="11" y="9" width="2" height="12" fill="#fff4cc"/><path d="M12 9C9 4 5.5 6 8 9zM12 9c3-5 6.5-3 4 0z" fill="#e9b52c"/></svg>Նվերներ</h3>
+        <div class="gift">
+          <div class="gift-img">
+            <svg viewBox="0 0 100 100" aria-hidden="true">
+              <path d="M38 22q-6-7 0-13M50 22q-6-7 0-13M62 22q-6-7 0-13" stroke="#7fbf98" stroke-width="3" fill="none" stroke-linecap="round"/>
+              <path d="M78 42h5q11 0 11 11t-11 11h-8" fill="none" stroke="#1f7a45" stroke-width="6"/>
+              <path d="M22 32h56l-6 48q-1 8-9 8H37q-8 0-9-8z" fill="#1f7a45"/>
+              <rect x="18" y="28" width="64" height="8" rx="4" fill="#145c33"/>
+              <path d="M50 50c-11 4-13 17 0 24 13-7 11-20 0-24z" fill="#95d5b2"/>
+              <path d="M50 54v18" stroke="#1f7a45" stroke-width="1.6"/>
+            </svg>
+          </div>
+          <div class="gift-txt">
+            <h4>Անվճար սուրճ</h4>
+            <p>Հավաքեք 100 միավոր և ստացեք այս նվերը գործընկեր սրճարանում։</p>
+            <button type="button" id="a-swap" disabled>Փոխանակել <small>(100 միավոր)</small></button>
+          </div>
+        </div>
+        <div class="coupon" id="a-coupon" hidden></div>
+      </div>
+    </div>
+
+    <p class="acc-note">Սա դեմո է։ Իրական հաշվում միավորները կավելանան ինքնաշխատ՝ PlastIQ սարքում QR կոդը սկանավորելուց հետո։</p>
+  </div>
+</main>
+
+<div class="acc-toast" id="a-toast" role="status" aria-live="polite"></div>
+
+<footer class="footer">
+  <div class="wrap">
+    <p><b>Regenza</b> · Green Innovation Hackathon 2026 · Թիմի անդամներ՝ Անահիտ Բարեղամյան, Արեն Վարդանյան · Մենթոր՝ Անահիտ Պետրոսյան</p>
+  </div>
+</footer>
+
+<script src="assets/account.js?v=1"></script>
+</body>
+</html>
