@@ -444,3 +444,10 @@ select { font: inherit; padding: 8px 10px; border: 1px solid var(--line); border
   .loc-map-wrap { min-height: 440px; }
 }
 @media (prefers-reduced-motion: reduce) { .loc-pulse, .loc-streets li { animation: none; } .loc-grp .devs svg { transition: none; } }
+
+/* logo */
+.brand { display: inline-flex; align-items: center; gap: 9px; }
+.brand img { height: 30px; width: auto; display: block; }
+@media (min-width: 701px) { .nav nav { display: flex; flex-wrap: nowrap; } .nav nav a { margin-left: 13px; } }
+@media (min-width: 701px) and (max-width: 1180px) { .nav nav a { margin-left: 10px; } }
+@media (min-width: 701px) and (max-width: 980px) { .nav nav a { margin-left: 8px; } }
